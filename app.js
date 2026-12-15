@@ -1,10 +1,111 @@
 /**
  * HSK Learning App — app.js
  * ─────────────────────────
- * Đọc dữ liệu từ HSK_DATA (định nghĩa trong data/hsk_data.js).
- * Logic hoàn toàn tách biệt với dữ liệu: chỉ cần thay file hsk_data.js
- * là ứng dụng hoạt động với bộ từ vựng đầy đủ, không cần sửa file này.
+ * Frontend application logic + REST API sync with Backend & SQLite Database.
  */
+
+/* ═══════════════════════════════════════════
+   API CLIENT (Backend & SQLite Sync)
+   ═══════════════════════════════════════════ */
+const ApiClient = {
+  available: false,
+  async request(path, options = {}) {
+    try {
+      const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    } catch {
+      return { ok: false, status: 0, data: {} };
+    }
+  },
+  async syncFromServer() {
+    const health = await this.request('/api/health');
+    if (!health.ok) return false;
+    this.available = true;
+
+    const [usersRes, asgnRes, annRes] = await Promise.all([
+      this.request('/api/users'),
+      this.request('/api/assignments'),
+      this.request('/api/announcements')
+    ]);
+
+    if (usersRes.ok && Array.isArray(usersRes.data.users)) {
+      const localUsers = Auth.getUsers();
+      const pwMap = new Map(localUsers.map(u => [u.id, u.password]));
+      const merged = usersRes.data.users.map(u => ({
+        ...u,
+        password: pwMap.get(u.id) || ''
+      }));
+      localStorage.setItem('hsk_users_list', JSON.stringify(merged));
+    }
+    if (asgnRes.ok && Array.isArray(asgnRes.data.assignments)) {
+      localStorage.setItem('hsk_class_assignments', JSON.stringify(asgnRes.data.assignments));
+    }
+    if (annRes.ok && Array.isArray(annRes.data.announcements)) {
+      localStorage.setItem('hsk_class_announcements', JSON.stringify(annRes.data.announcements));
+    }
+
+    const activeId = Auth.getActiveUserId();
+    if (activeId) {
+      await this.syncUserLearning(activeId);
+    }
+    return true;
+  },
+  async syncUserLearning(userId) {
+    if (!this.available || !userId) return;
+    const res = await this.request(`/api/users/${encodeURIComponent(userId)}/learning`);
+    if (!res.ok) return;
+    const prefix = `hsk_user_${userId}_`;
+    if (res.data.progress) {
+      localStorage.setItem(prefix + 'progress', JSON.stringify(res.data.progress));
+    }
+    if (Array.isArray(res.data.srsQueue)) {
+      localStorage.setItem(prefix + 'srs', JSON.stringify(res.data.srsQueue));
+    }
+    if (typeof res.data.streak === 'number') {
+      localStorage.setItem(prefix + 'streak', JSON.stringify({
+        streak: res.data.streak,
+        last: res.data.lastStudyDate || ''
+      }));
+    }
+    if (res.data.quizStats) {
+      localStorage.setItem(prefix + 'quiz_stats', JSON.stringify(res.data.quizStats));
+    }
+    if (Array.isArray(res.data.readNotifs)) {
+      localStorage.setItem(prefix + 'read_notifs', JSON.stringify(res.data.readNotifs));
+    }
+    Storage.load();
+  },
+  pushProgress() {
+    const uid = Auth.getActiveUserId();
+    if (!this.available || !uid) return;
+    this.request(`/api/users/${encodeURIComponent(uid)}/progress`, {
+      method: 'PUT',
+      body: JSON.stringify({ progress: State.progress, srsQueue: State.srsQueue })
+    });
+  },
+  pushStreak() {
+    const uid = Auth.getActiveUserId();
+    if (!this.available || !uid) return;
+    this.request(`/api/users/${encodeURIComponent(uid)}/streak`, { method: 'POST' });
+  },
+  pushQuizResult(score, total) {
+    const uid = Auth.getActiveUserId();
+    if (!this.available || !uid) return;
+    this.request(`/api/users/${encodeURIComponent(uid)}/quiz-stats`, {
+      method: 'POST',
+      body: JSON.stringify({ score, total })
+    });
+  },
+  pushReset() {
+    const uid = Auth.getActiveUserId();
+    if (!this.available || !uid) return;
+    this.request(`/api/users/${encodeURIComponent(uid)}/reset`, { method: 'POST' });
+  }
+};
 
 /* ═══════════════════════════════════════════
    STATE
@@ -119,6 +220,22 @@ const Auth = {
     this.saveUsers(users);
     this.setActiveUserId(newUser.id);
     Storage.load();
+    if (ApiClient.available) {
+      ApiClient.request('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ name: cleanName, username: cleanUser, password, avatar: newUser.avatar })
+      }).then(res => {
+        if (res.ok && res.data.user) {
+          const serverUser = { ...res.data.user, password };
+          const list = Auth.getUsers().filter(u => u.username.toLowerCase() !== cleanUser);
+          list.push(serverUser);
+          Auth.saveUsers(list);
+          Auth.setActiveUserId(serverUser.id);
+          ApiClient.pushProgress();
+          updateAuthDisplay();
+        }
+      });
+    }
     updateAuthDisplay();
     renderDashboard();
     renderProfile();
@@ -130,6 +247,28 @@ const Auth = {
     const users = this.getUsers();
     const user = users.find(u => u.username.toLowerCase() === cleanUser && u.password === password);
     if (!user) {
+      if (ApiClient.available) {
+        ApiClient.request('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: cleanUser, password })
+        }).then(async res => {
+          if (res.ok && res.data.user) {
+            const u = { ...res.data.user, password };
+            const list = Auth.getUsers().filter(x => x.id !== u.id);
+            list.push(u);
+            Auth.saveUsers(list);
+            Auth.setActiveUserId(u.id);
+            await ApiClient.syncUserLearning(u.id);
+            updateAuthDisplay();
+            closeAuthModal();
+            if (u.role === 'admin') { setPage('admin'); showToast(`👑 Chào mừng Giáo viên ${u.name} vào Trang Quản Trị!`); }
+            else { renderDashboard(); renderProfile(); showToast(`👋 Chào mừng trở lại, ${u.name}!`); }
+          } else {
+            showToast('❌ Tên đăng nhập hoặc mật khẩu không chính xác!');
+          }
+        });
+        return false;
+      }
       showToast('❌ Tên đăng nhập hoặc mật khẩu không chính xác!');
       return false;
     }
@@ -137,6 +276,12 @@ const Auth = {
     this.saveUsers(users);
     this.setActiveUserId(user.id);
     Storage.load();
+    if (ApiClient.available) {
+      ApiClient.syncUserLearning(user.id).then(() => {
+        if (user.role === 'admin') renderAdminPage();
+        else { renderDashboard(); renderProfile(); }
+      });
+    }
     if (user.role === 'admin') {
       setPage('admin');
       showToast(`👑 Chào mừng Giáo viên ${user.name} vào Trang Quản Trị!`);
@@ -251,6 +396,7 @@ const Storage = {
     const prefix = this.getUserPrefix();
     localStorage.setItem(prefix + 'progress', JSON.stringify(State.progress));
     localStorage.setItem(prefix + 'srs', JSON.stringify(State.srsQueue));
+    ApiClient.pushProgress();
   },
   load() {
     const prefix = this.getUserPrefix();
@@ -275,6 +421,7 @@ const Storage = {
     stats.totalQuestions += total;
     stats.totalScore += score;
     this.saveQuizStats(stats);
+    ApiClient.pushQuizResult(score, total);
   }
 };
 
@@ -296,11 +443,17 @@ const ClassManager = {
     const list = this.getAssignments();
     list.unshift(item);
     this.saveAssignments(list);
+    if (ApiClient.available) {
+      ApiClient.request('/api/assignments', { method: 'POST', body: JSON.stringify(item) });
+    }
   },
   deleteAssignment(id) {
     let list = this.getAssignments();
     list = list.filter(a => a.id !== id);
     this.saveAssignments(list);
+    if (ApiClient.available) {
+      ApiClient.request(`/api/assignments/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    }
   },
   getAnnouncements() {
     try {
@@ -316,11 +469,17 @@ const ClassManager = {
     const list = this.getAnnouncements();
     list.unshift(item);
     this.saveAnnouncements(list);
+    if (ApiClient.available) {
+      ApiClient.request('/api/announcements', { method: 'POST', body: JSON.stringify(item) });
+    }
   },
   deleteAnnouncement(id) {
     let list = this.getAnnouncements();
     list = list.filter(a => a.id !== id);
     this.saveAnnouncements(list);
+    if (ApiClient.available) {
+      ApiClient.request(`/api/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    }
   },
   checkStudentAssignment(studentId, assignment) {
     const prefix = studentId ? `hsk_user_${studentId}_` : 'hsk_';
@@ -665,6 +824,7 @@ function bumpStreak() {
   data.streak = data.last === yest.toDateString() ? data.streak + 1 : 1;
   data.last = today;
   localStorage.setItem(prefix + 'streak', JSON.stringify(data));
+  ApiClient.pushStreak();
 }
 
 function selectLevel(lv) {
@@ -2439,15 +2599,24 @@ function openNotifModal() {
     return;
   }
 
-  container.innerHTML = items.map(item => {
+  container.innerHTML = items.map((item, idx) => {
+    const animalAvatars = item.type === 'assignment'
+      ? ['🦊', '🐼', '🐻']
+      : ['🐰', '🐱', '🐥'];
+    const mascot = item.title.includes('📌') ? '🐼' : animalAvatars[idx % animalAvatars.length];
     return `
       <div class="notif-item ${item.isUnread ? 'unread' : ''}" onclick="ClassManager.markNotifRead('${uId}', '${item.id}'); updateNotifBadge(); this.classList.remove('unread');">
-        <div class="notif-item-header">
-          <div class="notif-item-title">${item.title}</div>
-          <span class="badge" style="font-size:10px;background:var(--surface);color:var(--text-muted)">${item.tag}</span>
+        <div class="notif-item-row">
+          <div class="notif-animal-avatar" aria-hidden="true">${mascot}</div>
+          <div class="notif-item-body">
+            <div class="notif-item-header">
+              <div class="notif-item-title">${item.title}</div>
+              <span class="badge" style="font-size:10px;background:var(--surface);color:var(--brand)">${item.tag}</span>
+            </div>
+            <div class="notif-item-desc">${item.desc}</div>
+            <div class="notif-item-time" style="margin-top:6px">${item.time}</div>
+          </div>
         </div>
-        <div class="notif-item-desc">${item.desc}</div>
-        <div class="notif-item-time" style="margin-top:6px">${item.time}</div>
       </div>
     `;
   }).join('');
@@ -2645,6 +2814,7 @@ document.addEventListener('DOMContentLoaded', () => {
       State.progress = {};
       State.srsQueue = [];
       Storage.save();
+      ApiClient.pushReset();
       renderDashboard();
       showToast('🔄 Đã đặt lại tiến độ');
     }
@@ -2769,4 +2939,155 @@ document.addEventListener('DOMContentLoaded', () => {
     setPage('dashboard');
   }
   updateLevelDisplay();
+
+  // Sync with SQLite Backend API on startup
+  ApiClient.syncFromServer().then(synced => {
+    if (!synced) return;
+    updateAuthDisplay();
+    const active = Auth.getCurrentUser();
+    if (active && active.role === 'admin') {
+      renderAdminPage();
+    } else {
+      renderDashboard();
+      if (State.currentPage === 'profile') renderProfile();
+    }
+  });
+
+  // Init Study Companion (Bạn động vật đồng hành)
+  CompanionManager.init();
 });
+
+/* ═══════════════════════════════════════════
+   STUDY COMPANION MANAGER (Bạn động vật đồng hành)
+   ═══════════════════════════════════════════ */
+const STUDY_COMPANIONS = [
+  {
+    id: 'panda',
+    name: 'BaoBao',
+    emoji: '🐼',
+    role: 'Gấu Trúc Chăm Chỉ',
+    quote: '一起加油! Cùng BaoBao học thật vui nhé!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><circle cx="28" cy="30" r="15" fill="#1E293B"/><circle cx="92" cy="30" r="15" fill="#1E293B"/><ellipse cx="60" cy="64" rx="42" ry="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/><ellipse cx="42" cy="59" rx="10" ry="13" transform="rotate(-14 42 59)" fill="#1E293B"/><ellipse cx="78" cy="59" rx="10" ry="13" transform="rotate(14 78 59)" fill="#1E293B"/><circle cx="44" cy="56" r="3.6" fill="#FFFFFF"/><circle cx="76" cy="56" r="3.6" fill="#FFFFFF"/><ellipse cx="29" cy="73" rx="7" ry="4" fill="#FDA4AF"/><ellipse cx="91" cy="73" rx="7" ry="4" fill="#FDA4AF"/><ellipse cx="60" cy="70" rx="5.5" ry="3.8" fill="#1E293B"/><path d="M53 77 Q60 84 67 77" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/><path d="M95 88 Q112 72 108 92 Q98 96 95 88Z" fill="#34D399" stroke="#059669" stroke-width="2"/></svg>`
+  },
+  {
+    id: 'cat',
+    name: 'Mochi',
+    emoji: '🐱',
+    role: 'Mèo Hồng Dễ Thương',
+    quote: '好棒! Mochi sẽ cùng bạn lật thật nhiều thẻ!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="24,48 30,16 54,36" fill="#FFE4EC" stroke="#FF5C8A" stroke-width="3.5" stroke-linejoin="round"/><polygon points="96,48 90,16 66,36" fill="#FFE4EC" stroke="#FF5C8A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><circle cx="44" cy="62" r="4.5" fill="#1E293B"/><circle cx="76" cy="62" r="4.5" fill="#1E293B"/><ellipse cx="32" cy="72" rx="6.5" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="72" rx="6.5" ry="3.5" fill="#FDA4AF"/><polygon points="56,69 64,69 60,74" fill="#FF5C8A"/><path d="M52 77 Q60 83 68 77" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 'bunny',
+    name: 'Thỏ Bông',
+    emoji: '🐰',
+    role: 'Thỏ Trắng Đáng Yêu',
+    quote: '努力学习! Thỏ Bông nhắc bạn ôn SRS đúng giờ!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><ellipse cx="42" cy="26" rx="11" ry="24" transform="rotate(-8 42 26)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><ellipse cx="42" cy="26" rx="5.5" ry="15" transform="rotate(-8 42 26)" fill="#FECDD3"/><ellipse cx="78" cy="26" rx="11" ry="24" transform="rotate(8 78 26)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><ellipse cx="78" cy="26" rx="5.5" ry="15" transform="rotate(8 78 26)" fill="#FECDD3"/><circle cx="60" cy="70" r="35" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><circle cx="46" cy="66" r="4.2" fill="#1E293B"/><circle cx="74" cy="66" r="4.2" fill="#1E293B"/><ellipse cx="34" cy="75" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="86" cy="75" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="60" cy="74" rx="3.5" ry="2.5" fill="#FF5C8A"/><path d="M54 79 Q60 84 66 79" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 'fox',
+    name: 'Kitsune',
+    emoji: '🦊',
+    role: 'Cáo Cam Thông Minh',
+    quote: '太聪明了! Học cùng Kitsune siêu nhanh thuộc!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="22,50 28,16 54,36" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><polygon points="98,50 92,16 66,36" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><path d="M24 68 Q60 54 96 68 Q84 98 60 98 Q36 98 24 68Z" fill="#FFF7ED"/><circle cx="44" cy="62" r="4.2" fill="#1E293B"/><circle cx="76" cy="62" r="4.2" fill="#1E293B"/><ellipse cx="60" cy="74" rx="4.5" ry="3.2" fill="#1E293B"/><path d="M54 81 Q60 86 66 81" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 'shiba',
+    name: 'Shiba',
+    emoji: '🐶',
+    role: 'Cún Vàng Năng Động',
+    quote: '真厉害! Cùng Shiba phá đảo bài Quiz thôi!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="24,46 32,18 52,36" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/><polygon points="96,46 88,18 68,36" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/><ellipse cx="60" cy="76" rx="28" ry="20" fill="#FFFBEB"/><circle cx="44" cy="60" r="4.2" fill="#1E293B"/><circle cx="76" cy="60" r="4.2" fill="#1E293B"/><ellipse cx="32" cy="70" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="70" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#1E293B"/><path d="M53 77 Q60 84 67 77" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 'chick',
+    name: 'Piyo',
+    emoji: '🐥',
+    role: 'Vịt Vàng Tươi Tắn',
+    quote: '天天向上! Mỗi ngày tiến bộ một chút nha!',
+    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><circle cx="60" cy="64" r="38" fill="#FDE047" stroke="#CA8A04" stroke-width="3.5"/><path d="M56 26 Q60 12 68 24" fill="none" stroke="#CA8A04" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="58" r="4.5" fill="#1E293B"/><circle cx="76" cy="58" r="4.5" fill="#1E293B"/><ellipse cx="32" cy="68" rx="6.5" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="68" rx="6.5" ry="3.5" fill="#FDA4AF"/><polygon points="52,66 68,66 60,76" fill="#F97316" stroke="#C2410C" stroke-width="2"/></svg>`
+  }
+];
+
+const CompanionManager = {
+  getId() {
+    return localStorage.getItem('hsk_study_companion') || null;
+  },
+  get() {
+    const id = this.getId() || 'panda';
+    return STUDY_COMPANIONS.find(c => c.id === id) || STUDY_COMPANIONS[0];
+  },
+  set(id) {
+    localStorage.setItem('hsk_study_companion', id);
+    this.render();
+  },
+  render() {
+    const comp = this.get();
+    const topIcon = document.getElementById('topbar-companion-icon');
+    const topName = document.getElementById('topbar-companion-name');
+    if (topIcon) topIcon.textContent = comp.emoji;
+    if (topName) topName.textContent = comp.name;
+
+    const heroWrap = document.getElementById('hero-mascot-wrap');
+    const heroKicker = document.getElementById('hero-kicker');
+    const heroHeading = document.getElementById('hero-heading');
+    const heroSub = document.getElementById('hero-sub');
+    if (heroWrap) heroWrap.innerHTML = comp.svg;
+    if (heroKicker) heroKicker.textContent = `${comp.emoji} Đồng hành cùng ${comp.name} (${comp.role})`;
+    if (heroHeading) heroHeading.textContent = `Chào bạn! ${comp.name} sẵn sàng học cùng bạn rồi nè!`;
+    if (heroSub) heroSub.textContent = comp.quote;
+
+    const fcCorner = document.getElementById('fc-companion-corner');
+    if (fcCorner) fcCorner.textContent = comp.emoji;
+
+    const quizMascot = document.getElementById('quiz-lobby-mascot');
+    const quizBadge = document.getElementById('quiz-lobby-badge');
+    if (quizMascot) quizMascot.textContent = `${comp.emoji}✨`;
+    if (quizBadge) quizBadge.textContent = `Đấu trường cùng ${comp.name}`;
+
+    this.renderGrid();
+  },
+  renderGrid() {
+    const grid = document.getElementById('companion-grid');
+    if (!grid) return;
+    const activeId = this.get().id;
+    grid.innerHTML = STUDY_COMPANIONS.map(c => `
+      <div class="companion-card ${c.id === activeId ? 'selected' : ''}" onclick="selectStudyCompanion('${c.id}')">
+        <div class="companion-svg-box">${c.emoji}</div>
+        <div class="companion-name">${c.name}</div>
+        <div class="companion-role">${c.role}</div>
+        <div class="companion-quote">${c.quote}</div>
+      </div>
+    `).join('');
+  },
+  init() {
+    this.render();
+    document.getElementById('companion-modal')?.addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeCompanionModal();
+    });
+    // Prompt user to choose a companion on their very first visit
+    if (!this.getId()) {
+      setTimeout(() => openCompanionModal(), 450);
+    }
+  }
+};
+
+function openCompanionModal() {
+  CompanionManager.renderGrid();
+  document.getElementById('companion-modal')?.classList.add('open');
+}
+
+function closeCompanionModal() {
+  if (!CompanionManager.getId()) {
+    CompanionManager.set('panda');
+  }
+  document.getElementById('companion-modal')?.classList.remove('open');
+}
+
+function selectStudyCompanion(id) {
+  CompanionManager.set(id);
+  const comp = CompanionManager.get();
+  showToast(`${comp.emoji} Bạn đã chọn ${comp.name} làm bạn đồng hành!`);
+}

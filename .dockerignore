@@ -1,0 +1,11 @@
+.git/
+.agents/
+__pycache__/
+*.pyc
+*.pyo
+New HSK (2025)/
+vi_meanings_cache.json
+test_vi.txt
+*.py
+!backend/*.py
+!database/*.py

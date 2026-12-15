@@ -1,0 +1,11 @@
+services:
+  hsk-learn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hsk-learn-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./database:/app/database
+    restart: unless-stopped
