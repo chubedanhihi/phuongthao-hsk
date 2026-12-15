@@ -2963,15 +2963,51 @@ document.addEventListener('DOMContentLoaded', () => {
    INTERACTIVE RAILWAY JOURNEY MAP (Du Hoa Ký)
    ═══════════════════════════════════════════ */
 const JOURNEY_STATIONS = [
-  { lv: 1, city: 'Đông Hưng', cn: '东兴', x: 17.7, y: 74.3, desc: 'Chặng bay khởi hành — Làm quen phát âm, chào hỏi và 150+ từ vựng nền tảng.' },
-  { lv: 2, city: 'Nam Ninh', cn: '南宁', x: 26.8, y: 67.8, desc: 'Thành phố Xanh — Giao tiếp sinh hoạt hằng ngày, mua sắm và hỏi đường.' },
-  { lv: 3, city: 'Quế Lâm', cn: '桂林', x: 36.2, y: 60.8, desc: 'Non nước hữu tình — Mở rộng ngữ pháp, du lịch, thời tiết và sở thích.' },
-  { lv: 4, city: 'Trùng Khánh', cn: '重庆', x: 41.1, y: 48.9, desc: 'Thành phố sương mù — Thảo luận công việc, học tập và văn hóa Trung Hoa.' },
-  { lv: 5, city: 'Thành Đô', cn: '成都', x: 33.5, y: 41.3, desc: 'Quê hương gấu trúc — Đọc hiểu đoạn văn dài và diễn đạt quan điểm tự nhiên.' },
-  { lv: 6, city: 'Tây An', cn: '西安', x: 48.1, y: 33.7, desc: 'Cố đô Trường An — Thành ngữ, văn phong trang trọng và tin tức.' },
-  { lv: 7, city: 'Hàng Châu', cn: '杭州', x: 67.2, y: 50.4, desc: 'Thiên đường Tây Hồ — Từ vựng học thuật và giao tiếp chuyên sâu.' },
-  { lv: 8, city: 'Thượng Hải', cn: '上海', x: 77.6, y: 47.8, desc: 'Đô thị hiện đại — Kinh tế, công nghệ và phản xạ tiếng Trung cao cấp.' },
-  { lv: 9, city: 'Bắc Kinh', cn: '北京', x: 68.9, y: 22.1, desc: 'Đích đến Thủ đô — Làm chủ toàn bộ hệ thống HSK 3.0 đỉnh cao!' }
+  {
+    lv: 1, city: 'Đông Hưng', cn: '东兴', x: 17.7, y: 74.3,
+    desc: 'Chặng bay khởi hành — Làm quen phát âm, chào hỏi và 150+ từ vựng nền tảng.',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M4 13 L16 6 L28 13 Z" fill="#c0392b"/><rect x="7" y="13" width="3" height="13" fill="currentColor"/><rect x="22" y="13" width="3" height="13" fill="currentColor"/><path d="M12 26 V19 A4 4 0 0 1 20 19 V26 Z" fill="#d97706"/><rect x="4" y="26" width="24" height="2.5" rx="1" fill="currentColor"/></svg>`
+  },
+  {
+    lv: 2, city: 'Nam Ninh', cn: '南宁', x: 26.8, y: 67.8,
+    desc: 'Thành phố Xanh — Giao tiếp sinh hoạt hằng ngày, mua sắm và hỏi đường.',
+    landmark: `<svg viewBox="0 0 32 32"><rect x="11" y="7" width="10" height="19" rx="2" fill="currentColor" opacity="0.9"/><rect x="6" y="14" width="5" height="12" rx="1" fill="#10b981"/><rect x="21" y="14" width="5" height="12" rx="1" fill="#10b981"/><line x1="16" y1="3" x2="16" y2="7" stroke="#c0392b" stroke-width="2"/><rect x="13" y="10" width="2" height="2" fill="#fff"/><rect x="17" y="10" width="2" height="2" fill="#fff"/><rect x="13" y="15" width="2" height="2" fill="#fff"/><rect x="17" y="15" width="2" height="2" fill="#fff"/></svg>`
+  },
+  {
+    lv: 3, city: 'Quế Lâm', cn: '桂林', x: 36.2, y: 60.8,
+    desc: 'Non nước hữu tình — Mở rộng ngữ pháp, du lịch, thời tiết và sở thích.',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M3 25 L10 11 L17 25 Z" fill="#10b981" opacity="0.65"/><path d="M15 25 L22 13 L29 25 Z" fill="#059669" opacity="0.75"/><rect x="13.5" y="10" width="5" height="15" fill="currentColor"/><path d="M11 11 L16 6 L21 11 Z" fill="#d97706"/><path d="M12 16 L20 16" stroke="#fff" stroke-width="1.5"/></svg>`
+  },
+  {
+    lv: 4, city: 'Trùng Khánh', cn: '重庆', x: 41.1, y: 48.9,
+    desc: 'Thành phố sương mù — Thảo luận công việc, học tập và văn hóa Trung Hoa.',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M5 12 L16 6 L27 12 Z" fill="#c0392b"/><rect x="7" y="12" width="18" height="4.5" fill="currentColor"/><path d="M6 17 L26 17 L24 21 L8 21 Z" fill="#d97706"/><rect x="8" y="21" width="16" height="5" fill="currentColor"/><rect x="11" y="22.5" width="3" height="3.5" fill="#fef3c7"/><rect x="18" y="22.5" width="3" height="3.5" fill="#fef3c7"/></svg>`
+  },
+  {
+    lv: 5, city: 'Thành Đô', cn: '成都', x: 33.5, y: 41.3,
+    desc: 'Quê hương gấu trúc — Đọc hiểu đoạn văn dài và diễn đạt quan điểm tự nhiên.',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M4 14 Q16 8 28 14 L25 16 L7 16 Z" fill="#c0392b"/><path d="M7 19 Q16 14 25 19 L23 21 L9 21 Z" fill="#d97706"/><rect x="10" y="21" width="12" height="5" fill="currentColor"/><rect x="14" y="22" width="4" height="4" fill="#fef3c7"/></svg>`
+  },
+  {
+    lv: 6, city: 'Tây An', cn: '西安', x: 48.1, y: 33.7,
+    desc: 'Cố đô Trường An — Thành ngữ, văn phong trang trọng và tin tức.',
+    landmark: `<svg viewBox="0 0 32 32"><rect x="12" y="7" width="8" height="19" fill="currentColor"/><path d="M10 10 L16 4 L22 10 Z" fill="#d97706"/><line x1="10" y1="15" x2="22" y2="15" stroke="#d97706" stroke-width="2"/><line x1="9" y1="20" x2="23" y2="20" stroke="#d97706" stroke-width="2"/><rect x="7" y="25" width="18" height="2.5" fill="currentColor"/></svg>`
+  },
+  {
+    lv: 7, city: 'Hàng Châu', cn: '杭州', x: 67.2, y: 50.4,
+    desc: 'Thiên đường Tây Hồ — Từ vựng học thuật và giao tiếp chuyên sâu.',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M10 10 L16 4 L22 10 Z" fill="#d97706"/><path d="M9 15 L16 11 L23 15 Z" fill="#c0392b"/><path d="M8 20 L16 16 L24 20 Z" fill="#d97706"/><rect x="11" y="10" width="10" height="15" fill="currentColor" opacity="0.85"/><path d="M4 26 Q16 23 28 26" fill="none" stroke="#38bdf8" stroke-width="2"/></svg>`
+  },
+  {
+    lv: 8, city: 'Thượng Hải', cn: '上海', x: 77.6, y: 47.8,
+    desc: 'Đô thị hiện đại — Kinh tế, công nghệ và phản xạ tiếng Trung cao cấp.',
+    landmark: `<svg viewBox="0 0 32 32"><line x1="16" y1="3" x2="16" y2="26" stroke="currentColor" stroke-width="2.2"/><line x1="11" y1="26" x2="16" y2="18" stroke="currentColor" stroke-width="2"/><line x1="21" y1="26" x2="16" y2="18" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="3.5" fill="#c0392b"/><circle cx="16" cy="20" r="4.5" fill="#d97706"/></svg>`
+  },
+  {
+    lv: 9, city: 'Bắc Kinh', cn: '北京', x: 68.9, y: 22.1,
+    desc: 'Đích đến Thủ đô — Làm chủ toàn bộ hệ thống HSK 3.0 đỉnh cao!',
+    landmark: `<svg viewBox="0 0 32 32"><path d="M6 12 L16 5 L26 12 Z" fill="#1e40af"/><path d="M4 16 L16 11 L28 16 Z" fill="#c0392b"/><rect x="8" y="16" width="16" height="8" fill="#d97706"/><rect x="5" y="24" width="22" height="3" rx="1" fill="currentColor"/></svg>`
+  }
 ];
 
 const JourneyMap = {
@@ -2995,8 +3031,8 @@ const JourneyMap = {
           class="station-pin ${st.lv === this.selectedLv ? 'active' : ''} ${dimmed ? 'dimmed' : ''}"
           style="left:${st.x}%;top:${st.y}%"
           onclick="JourneyMap.selectStation(${st.lv})"
-          title="Ga HSK ${st.lv}: ${st.city} (${st.cn})">
-          <span class="station-dot">${st.lv}</span>
+          title="Chặng HSK ${st.lv}: ${st.city} (${st.cn})">
+          <span class="station-dot">${st.landmark}</span>
           <span class="station-label">${st.city} · HSK ${st.lv}</span>
         </button>`;
     }).join('');
@@ -3054,11 +3090,16 @@ const JourneyMap = {
       return `
         <div class="station-strip-card ${st.lv === this.selectedLv ? 'active' : ''}" onclick="JourneyMap.selectStation(${st.lv})">
           <div class="station-strip-top">
-            <span>GA ${st.lv} · HSK ${st.lv}</span>
+            <span>CHẶNG ${st.lv} · HSK ${st.lv}</span>
             <span>${pct}%</span>
           </div>
-          <div class="station-strip-city">${st.city}</div>
-          <div class="station-strip-cn">${st.cn} · ${done}/${words.length} từ</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:28px;height:28px;flex-shrink:0;color:var(--pine)">${st.landmark}</div>
+            <div>
+              <div class="station-strip-city">${st.city}</div>
+              <div class="station-strip-cn">${st.cn} · ${done}/${words.length} từ</div>
+            </div>
+          </div>
           <div class="level-progress" style="height:5px"><div class="level-progress-bar" style="width:${pct}%;background:var(--crimson)"></div></div>
         </div>
       `;

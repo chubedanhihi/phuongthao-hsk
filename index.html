@@ -292,9 +292,8 @@
                 <!-- Clean Stylized China Landmass -->
                 <path filter="url(#landShadow)" d="M128,318 C110,285 95,245 112,205 C128,168 175,148 215,126 C265,98 310,64 380,58 C445,52 505,72 565,52 C625,32 705,36 768,68 C815,92 842,135 820,178 C798,218 765,205 748,228 C735,248 772,272 758,302 C740,338 688,358 632,356 C575,354 532,334 480,338 C428,342 385,362 332,352 C282,342 238,348 192,354 C158,358 140,340 128,318 Z" fill="url(#landGrad)" stroke="#a8cbbd" stroke-width="2.5"/>
 
-                <!-- Northern Vietnam Silhouette -->
+                <!-- Northern Border Landmass -->
                 <path d="M126,322 C155,308 195,316 218,336 C210,368 188,402 156,422 C132,418 118,378 126,322 Z" fill="#e5f4e8" stroke="#85c4a2" stroke-width="2"/>
-                <text x="166" y="382" text-anchor="middle" font-size="11" font-weight="800" fill="#1e5f4b" letter-spacing="1">VIỆT NAM</text>
 
                 <!-- Hainan & Taiwan -->
                 <ellipse cx="362" cy="402" rx="22" ry="13" transform="rotate(-15 362 402)" fill="#f7f0de" stroke="#a8cbbd" stroke-width="2"/>
@@ -303,6 +302,34 @@
                 <!-- Rivers (Yangtze & Yellow River) -->
                 <path d="M235,208 Q365,252 505,222 T742,226" fill="none" stroke="#93c5fd" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
                 <path d="M370,126 Q485,168 605,134 T718,148" fill="none" stroke="#93c5fd" stroke-width="2.4" opacity="0.65" stroke-linecap="round"/>
+
+                <!-- Fluffy Layered Clouds -->
+                <g fill="#ffffff" opacity="0.9">
+                  <g transform="translate(88, 74)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                  <g transform="translate(265, 42) scale(0.85)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                  <g transform="translate(530, 38) scale(0.9)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                  <g transform="translate(808, 118) scale(1.05)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                  <g transform="translate(815, 290) scale(0.9)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                  <g transform="translate(465, 388) scale(0.85)">
+                    <circle cx="0" cy="10" r="14"/><circle cx="16" cy="4" r="18"/><circle cx="34" cy="10" r="14"/>
+                    <rect x="0" y="10" width="34" height="14" rx="7"/>
+                  </g>
+                </g>
 
                 <!-- Compass Rose -->
                 <g transform="translate(895, 58)">
@@ -317,12 +344,26 @@
                 </g>
               </svg>
 
-              <!-- 9 Clickable Airport Pins + Sleek SVG Airplane -->
+              <!-- 9 Clickable Airport Pins + Sleek Two-Tone Jetliner SVG -->
               <div id="map-station-pins"></div>
               <div id="map-train-marker" class="map-train-marker" aria-hidden="true">
-                <svg viewBox="0 0 64 64" width="40" height="40">
-                  <circle cx="32" cy="32" r="24" fill="rgba(192, 57, 43, 0.14)"/>
-                  <path d="M52 28 L38 28 L26 10 L20 10 L26 28 L14 28 L10 22 L6 22 L9 32 L6 42 L10 42 L14 36 L26 36 L20 54 L26 54 L38 36 L52 36 C55.5 36 58 34.2 58 32 C58 29.8 55.5 28 52 28 Z" fill="#c0392b" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                <svg viewBox="0 0 80 80" width="48" height="48">
+                  <g transform="rotate(-22 40 40)">
+                    <!-- Soft flight shadow -->
+                    <ellipse cx="40" cy="52" rx="22" ry="6" fill="rgba(15,61,56,0.18)"/>
+                    <!-- Main Wings -->
+                    <path d="M38 34 L18 14 L26 14 L48 34 L48 44 L26 64 L18 64 L38 44 Z" fill="#e2e8f0" stroke="#0f3d38" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Tail Fin -->
+                    <path d="M18 35 L10 24 L16 24 L24 35 Z" fill="#c0392b" stroke="#0f3d38" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Fuselage -->
+                    <path d="M14 39 C14 35 18 34 24 34 L56 34 C64 34 70 36.5 70 39 C70 41.5 64 44 56 44 L24 44 C18 44 14 43 14 39 Z" fill="#ffffff" stroke="#0f3d38" stroke-width="2.2"/>
+                    <!-- Crimson Stripe & Cockpit -->
+                    <path d="M22 39 L56 39" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M58 36.2 C62 36.4 65 37.5 65 39 C65 40.5 62 41.6 58 41.8 Z" fill="#0f3d38"/>
+                    <!-- Wingtip accents -->
+                    <circle cx="22" cy="15" r="2.2" fill="#c0392b"/>
+                    <circle cx="22" cy="63" r="2.2" fill="#c0392b"/>
+                  </g>
                 </svg>
               </div>
             </div>

@@ -714,12 +714,13 @@ button { cursor: pointer; font-family: inherit; border: none; }
 .station-pin:hover { transform: translate(-50%, -56%) scale(1.08); z-index: 10; }
 .station-pin.dimmed { opacity: 0.28; pointer-events: none; }
 .station-dot {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: #ffffff; border: 3px solid var(--crimson);
-  color: var(--pine); font-size: 12px; font-weight: 800;
+  width: 36px; height: 36px; border-radius: 12px;
+  background: #ffffff; border: 2px solid var(--pine);
+  color: var(--pine);
   display: grid; place-items: center;
-  box-shadow: 0 4px 10px rgba(15, 61, 56, 0.2);
+  box-shadow: 0 4px 10px rgba(15, 61, 56, 0.22);
 }
+.station-dot svg { width: 22px; height: 22px; display: block; }
 .station-pin.active .station-dot {
   background: var(--crimson); color: #ffffff; border-color: #fef3c7;
   box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.24), 0 6px 14px rgba(192, 57, 43, 0.35);
