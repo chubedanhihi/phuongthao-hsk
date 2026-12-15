@@ -2600,14 +2600,13 @@ function openNotifModal() {
   }
 
   container.innerHTML = items.map((item, idx) => {
-    const animalAvatars = item.type === 'assignment'
-      ? ['🦊', '🐼', '🐻']
-      : ['🐰', '🐱', '🐥'];
-    const mascot = item.title.includes('📌') ? '🐼' : animalAvatars[idx % animalAvatars.length];
+    const compList = ['bunny', 'cat', 'panda', 'fox', 'shiba', 'chick'];
+    const compId = item.title.includes('📌') ? 'panda' : (item.type === 'assignment' ? compList[(idx + 3) % compList.length] : compList[idx % 3]);
+    const compObj = STUDY_COMPANIONS.find(c => c.id === compId) || STUDY_COMPANIONS[0];
     return `
       <div class="notif-item ${item.isUnread ? 'unread' : ''}" onclick="ClassManager.markNotifRead('${uId}', '${item.id}'); updateNotifBadge(); this.classList.remove('unread');">
         <div class="notif-item-row">
-          <div class="notif-animal-avatar" aria-hidden="true">${mascot}</div>
+          <div class="notif-animal-avatar" aria-hidden="true">${compObj.svg}</div>
           <div class="notif-item-body">
             <div class="notif-item-header">
               <div class="notif-item-title">${item.title}</div>
@@ -3102,7 +3101,7 @@ const STUDY_COMPANIONS = [
     emoji: '🐼',
     role: 'Gấu Trúc Chăm Chỉ',
     quote: '一起加油! Cùng BaoBao học thật vui nhé!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><circle cx="28" cy="30" r="15" fill="#1E293B"/><circle cx="92" cy="30" r="15" fill="#1E293B"/><ellipse cx="60" cy="64" rx="42" ry="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/><ellipse cx="42" cy="59" rx="10" ry="13" transform="rotate(-14 42 59)" fill="#1E293B"/><ellipse cx="78" cy="59" rx="10" ry="13" transform="rotate(14 78 59)" fill="#1E293B"/><circle cx="44" cy="56" r="3.6" fill="#FFFFFF"/><circle cx="76" cy="56" r="3.6" fill="#FFFFFF"/><ellipse cx="29" cy="73" rx="7" ry="4" fill="#FDA4AF"/><ellipse cx="91" cy="73" rx="7" ry="4" fill="#FDA4AF"/><ellipse cx="60" cy="70" rx="5.5" ry="3.8" fill="#1E293B"/><path d="M53 77 Q60 84 67 77" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/><path d="M95 88 Q112 72 108 92 Q98 96 95 88Z" fill="#34D399" stroke="#059669" stroke-width="2"/></svg>`
+    svg: `<img src="assets/images/companion-panda.jpg" alt="BaoBao Panda" />`
   },
   {
     id: 'cat',
@@ -3110,7 +3109,7 @@ const STUDY_COMPANIONS = [
     emoji: '🐱',
     role: 'Mèo Hồng Dễ Thương',
     quote: '好棒! Mochi sẽ cùng bạn lật thật nhiều thẻ!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="24,48 30,16 54,36" fill="#FFE4EC" stroke="#FF5C8A" stroke-width="3.5" stroke-linejoin="round"/><polygon points="96,48 90,16 66,36" fill="#FFE4EC" stroke="#FF5C8A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><circle cx="44" cy="62" r="4.5" fill="#1E293B"/><circle cx="76" cy="62" r="4.5" fill="#1E293B"/><ellipse cx="32" cy="72" rx="6.5" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="72" rx="6.5" ry="3.5" fill="#FDA4AF"/><polygon points="56,69 64,69 60,74" fill="#FF5C8A"/><path d="M52 77 Q60 83 68 77" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+    svg: `<svg viewBox="0 0 120 120"><defs><radialGradient id="catBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#fff8fa"/><stop offset="100%" stop-color="#ffe4ec"/></radialGradient><linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fff1f5"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#catBg)"/><path d="M24 52 L28 18 L54 36 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 52 L92 18 L66 36 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 44 L33 25 L48 36 Z" fill="#f472b6"/><path d="M90 44 L87 25 L72 36 Z" fill="#f472b6"/><ellipse cx="60" cy="68" rx="39" ry="33" fill="url(#catFur)" stroke="#be185d" stroke-width="2.5"/><ellipse cx="44" cy="64" rx="6.5" ry="7.5" fill="#1e293b"/><ellipse cx="76" cy="64" rx="6.5" ry="7.5" fill="#1e293b"/><circle cx="46" cy="61" r="2.6" fill="#fff"/><circle cx="78" cy="61" r="2.6" fill="#fff"/><circle cx="42" cy="67" r="1.3" fill="#fff"/><circle cx="74" cy="67" r="1.3" fill="#fff"/><ellipse cx="30" cy="74" rx="7" ry="4" fill="#fda4af" opacity="0.75"/><ellipse cx="90" cy="74" rx="7" ry="4" fill="#fda4af" opacity="0.75"/><polygon points="56,71 64,71 60,76" fill="#f43f5e"/><path d="M51 79 Q60 85 69 79" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round"/><path d="M36 96 Q60 106 84 96" fill="none" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="102" r="5.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/></svg>`
   },
   {
     id: 'bunny',
@@ -3118,7 +3117,7 @@ const STUDY_COMPANIONS = [
     emoji: '🐰',
     role: 'Thỏ Trắng Đáng Yêu',
     quote: '努力学习! Thỏ Bông nhắc bạn ôn SRS đúng giờ!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><ellipse cx="42" cy="26" rx="11" ry="24" transform="rotate(-8 42 26)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><ellipse cx="42" cy="26" rx="5.5" ry="15" transform="rotate(-8 42 26)" fill="#FECDD3"/><ellipse cx="78" cy="26" rx="11" ry="24" transform="rotate(8 78 26)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><ellipse cx="78" cy="26" rx="5.5" ry="15" transform="rotate(8 78 26)" fill="#FECDD3"/><circle cx="60" cy="70" r="35" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3.5"/><circle cx="46" cy="66" r="4.2" fill="#1E293B"/><circle cx="74" cy="66" r="4.2" fill="#1E293B"/><ellipse cx="34" cy="75" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="86" cy="75" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="60" cy="74" rx="3.5" ry="2.5" fill="#FF5C8A"/><path d="M54 79 Q60 84 66 79" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+    svg: `<svg viewBox="0 0 120 120"><defs><radialGradient id="bunBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e6f4ea"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#bunBg)"/><ellipse cx="42" cy="28" rx="10" ry="23" transform="rotate(-8 42 28)" fill="#fff" stroke="#0f3d38" stroke-width="2.5"/><ellipse cx="42" cy="28" rx="5" ry="14" transform="rotate(-8 42 28)" fill="#fda4af"/><ellipse cx="78" cy="28" rx="10" ry="23" transform="rotate(8 78 28)" fill="#fff" stroke="#0f3d38" stroke-width="2.5"/><ellipse cx="78" cy="28" rx="5" ry="14" transform="rotate(8 78 28)" fill="#fda4af"/><circle cx="60" cy="71" r="35" fill="#fff" stroke="#0f3d38" stroke-width="2.5"/><circle cx="46" cy="66" r="8.5" fill="#fef3c7" fill-opacity="0.5" stroke="#d97706" stroke-width="2"/><circle cx="74" cy="66" r="8.5" fill="#fef3c7" fill-opacity="0.5" stroke="#d97706" stroke-width="2"/><line x1="54.5" y1="66" x2="65.5" y2="66" stroke="#d97706" stroke-width="2"/><circle cx="46" cy="66" r="4.5" fill="#0f3d38"/><circle cx="74" cy="66" r="4.5" fill="#0f3d38"/><circle cx="47.5" cy="64" r="1.8" fill="#fff"/><circle cx="75.5" cy="64" r="1.8" fill="#fff"/><ellipse cx="33" cy="76" rx="6" ry="3.5" fill="#fda4af" opacity="0.8"/><ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#fda4af" opacity="0.8"/><ellipse cx="60" cy="75" rx="3.5" ry="2.5" fill="#c0392b"/><path d="M53 81 Q60 86 67 81" fill="none" stroke="#0f3d38" stroke-width="2.4" stroke-linecap="round"/></svg>`
   },
   {
     id: 'fox',
@@ -3126,7 +3125,7 @@ const STUDY_COMPANIONS = [
     emoji: '🦊',
     role: 'Cáo Cam Thông Minh',
     quote: '太聪明了! Học cùng Kitsune siêu nhanh thuộc!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="22,50 28,16 54,36" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><polygon points="98,50 92,16 66,36" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FF8A5B" stroke="#C2410C" stroke-width="3.5"/><path d="M24 68 Q60 54 96 68 Q84 98 60 98 Q36 98 24 68Z" fill="#FFF7ED"/><circle cx="44" cy="62" r="4.2" fill="#1E293B"/><circle cx="76" cy="62" r="4.2" fill="#1E293B"/><ellipse cx="60" cy="74" rx="4.5" ry="3.2" fill="#1E293B"/><path d="M54 81 Q60 86 66 81" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+    svg: `<svg viewBox="0 0 120 120"><defs><radialGradient id="foxBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fed7aa"/></radialGradient><linearGradient id="foxFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#foxBg)"/><polygon points="22,52 28,16 54,36" fill="url(#foxFur)" stroke="#9a3412" stroke-width="2.5"/><polygon points="98,52 92,16 66,36" fill="url(#foxFur)" stroke="#9a3412" stroke-width="2.5"/><ellipse cx="60" cy="68" rx="40" ry="34" fill="url(#foxFur)" stroke="#9a3412" stroke-width="2.5"/><path d="M23 70 Q60 55 97 70 Q84 100 60 100 Q36 100 23 70Z" fill="#fff7ed"/><ellipse cx="44" cy="64" rx="5.5" ry="6.5" fill="#1e293b"/><ellipse cx="76" cy="64" rx="5.5" ry="6.5" fill="#1e293b"/><circle cx="46" cy="61.5" r="2.2" fill="#fff"/><circle cx="78" cy="61.5" r="2.2" fill="#fff"/><ellipse cx="60" cy="76" rx="4.5" ry="3.2" fill="#1e293b"/><path d="M53 83 Q60 88 67 83" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/></svg>`
   },
   {
     id: 'shiba',
@@ -3134,7 +3133,7 @@ const STUDY_COMPANIONS = [
     emoji: '🐶',
     role: 'Cún Vàng Năng Động',
     quote: '真厉害! Cùng Shiba phá đảo bài Quiz thôi!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><polygon points="24,46 32,18 52,36" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/><polygon points="96,46 88,18 68,36" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="40" ry="34" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/><ellipse cx="60" cy="76" rx="28" ry="20" fill="#FFFBEB"/><circle cx="44" cy="60" r="4.2" fill="#1E293B"/><circle cx="76" cy="60" r="4.2" fill="#1E293B"/><ellipse cx="32" cy="70" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="70" rx="6" ry="3.5" fill="#FDA4AF"/><ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#1E293B"/><path d="M53 77 Q60 84 67 77" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/></svg>`
+    svg: `<svg viewBox="0 0 120 120"><defs><radialGradient id="shibaBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#fefce8"/><stop offset="100%" stop-color="#fde68a"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#shibaBg)"/><polygon points="24,48 32,18 52,36" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/><polygon points="96,48 88,18 68,36" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/><ellipse cx="60" cy="67" rx="40" ry="34" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/><ellipse cx="60" cy="77" rx="28" ry="20" fill="#fffbeb"/><ellipse cx="44" cy="61" rx="5.5" ry="6.5" fill="#1e293b"/><ellipse cx="76" cy="61" rx="5.5" ry="6.5" fill="#1e293b"/><circle cx="46" cy="58.5" r="2.2" fill="#fff"/><circle cx="78" cy="58.5" r="2.2" fill="#fff"/><ellipse cx="31" cy="71" rx="6" ry="3.5" fill="#fda4af"/><ellipse cx="89" cy="71" rx="6" ry="3.5" fill="#fda4af"/><ellipse cx="60" cy="71" rx="5" ry="3.5" fill="#1e293b"/><path d="M52 79 Q60 86 68 79" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/><path d="M35 97 L60 107 L85 97" fill="#c0392b"/></svg>`
   },
   {
     id: 'chick',
@@ -3142,7 +3141,7 @@ const STUDY_COMPANIONS = [
     emoji: '🐥',
     role: 'Vịt Vàng Tươi Tắn',
     quote: '天天向上! Mỗi ngày tiến bộ một chút nha!',
-    svg: `<svg class="mascot-bob" viewBox="0 0 120 120" width="96" height="96"><circle cx="60" cy="64" r="38" fill="#FDE047" stroke="#CA8A04" stroke-width="3.5"/><path d="M56 26 Q60 12 68 24" fill="none" stroke="#CA8A04" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="58" r="4.5" fill="#1E293B"/><circle cx="76" cy="58" r="4.5" fill="#1E293B"/><ellipse cx="32" cy="68" rx="6.5" ry="3.5" fill="#FDA4AF"/><ellipse cx="88" cy="68" rx="6.5" ry="3.5" fill="#FDA4AF"/><polygon points="52,66 68,66 60,76" fill="#F97316" stroke="#C2410C" stroke-width="2"/></svg>`
+    svg: `<svg viewBox="0 0 120 120"><defs><radialGradient id="chickBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fef08a"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#chickBg)"/><circle cx="60" cy="66" r="37" fill="#fde047" stroke="#a16207" stroke-width="2.5"/><path d="M60 29 Q54 14 64 16 Q72 18 60 29Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse cx="44" cy="61" rx="5.5" ry="6.5" fill="#1e293b"/><ellipse cx="76" cy="61" rx="5.5" ry="6.5" fill="#1e293b"/><circle cx="46" cy="58.5" r="2.2" fill="#fff"/><circle cx="78" cy="58.5" r="2.2" fill="#fff"/><ellipse cx="31" cy="71" rx="6.5" ry="3.5" fill="#fda4af"/><ellipse cx="89" cy="71" rx="6.5" ry="3.5" fill="#fda4af"/><polygon points="52,68 68,68 60,78" fill="#f97316" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/></svg>`
   }
 ];
 
@@ -3162,7 +3161,7 @@ const CompanionManager = {
     const comp = this.get();
     const topIcon = document.getElementById('topbar-companion-icon');
     const topName = document.getElementById('topbar-companion-name');
-    if (topIcon) topIcon.textContent = comp.emoji;
+    if (topIcon) topIcon.innerHTML = comp.svg;
     if (topName) topName.textContent = comp.name;
 
     const heroWrap = document.getElementById('hero-mascot-wrap');
@@ -3170,17 +3169,21 @@ const CompanionManager = {
     const heroHeading = document.getElementById('hero-heading');
     const heroSub = document.getElementById('hero-sub');
     if (heroWrap) heroWrap.innerHTML = comp.svg;
-    if (heroKicker) heroKicker.textContent = `${comp.emoji} Đồng hành cùng ${comp.name} (${comp.role})`;
+    if (heroKicker) heroKicker.textContent = `方草汉语 · Đồng hành cùng ${comp.name}`;
     if (heroHeading) heroHeading.textContent = `Chào bạn! ${comp.name} sẵn sàng học cùng bạn rồi nè!`;
     if (heroSub) heroSub.textContent = comp.quote;
 
     const fcCorner = document.getElementById('fc-companion-corner');
-    if (fcCorner) fcCorner.textContent = comp.emoji;
+    if (fcCorner) fcCorner.innerHTML = comp.svg;
 
     const quizMascot = document.getElementById('quiz-lobby-mascot');
     const quizBadge = document.getElementById('quiz-lobby-badge');
-    if (quizMascot) quizMascot.textContent = `${comp.emoji}✨`;
+    if (quizMascot) quizMascot.innerHTML = comp.svg;
     if (quizBadge) quizBadge.textContent = `Đấu trường cùng ${comp.name}`;
+
+    const bunnyComp = STUDY_COMPANIONS.find(c => c.id === 'bunny') || comp;
+    const teacherBunny = document.getElementById('teacher-bunny-avatar');
+    if (teacherBunny) teacherBunny.innerHTML = bunnyComp.svg;
 
     this.renderGrid();
   },
@@ -3190,7 +3193,7 @@ const CompanionManager = {
     const activeId = this.get().id;
     grid.innerHTML = STUDY_COMPANIONS.map(c => `
       <div class="companion-card ${c.id === activeId ? 'selected' : ''}" onclick="selectStudyCompanion('${c.id}')">
-        <div class="companion-svg-box">${c.emoji}</div>
+        <div class="companion-svg-box">${c.svg}</div>
         <div class="companion-name">${c.name}</div>
         <div class="companion-role">${c.role}</div>
         <div class="companion-quote">${c.quote}</div>

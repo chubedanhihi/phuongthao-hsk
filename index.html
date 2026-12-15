@@ -67,17 +67,18 @@
       <!-- Right Action Pills -->
       <div class="topbar-right">
         <button class="companion-pill-btn" id="topbar-companion-btn" onclick="openCompanionModal()" title="Chọn bạn động vật đồng hành">
-          <span id="topbar-companion-icon">🐼</span>
+          <span class="companion-mini-avatar" id="topbar-companion-icon"></span>
           <span id="topbar-companion-name">BaoBao</span>
         </button>
 
         <button class="notif-bell-btn" id="btn-notif-bell" onclick="openNotifModal()" title="Thông báo từ cô giáo" aria-label="Thông báo lớp học">
-          <span class="bell-emoji">🔔</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="notif-badge hidden" id="notif-badge">0</span>
         </button>
 
         <button class="level-select" id="level-btn">
-          <span>Cấp độ:</span> <span id="level-label">Tất cả</span> ▾
+          <span>Cấp độ:</span> <span id="level-label">Tất cả</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
         <button class="user-top-btn" id="topbar-user-btn" onclick="openAuthOrProfile()" title="Tài khoản học viên">
@@ -107,8 +108,14 @@
             <p class="hero-desc" id="hero-sub">Từ những nét bút đầu tiên đến giao tiếp lưu loát: Flashcard thông minh, ôn tập ngắt quãng SRS, luyện viết bút thuận và bài tập từ cô giáo.</p>
 
             <div class="hero-cta-row">
-              <button type="button" class="btn-crimson-pill" id="dash-btn-fc">🚀 Vào học · Flashcard</button>
-              <button type="button" class="btn-mint-pill" onclick="openCompanionModal()">🐾 Đổi bạn đồng hành</button>
+              <button type="button" class="btn-crimson-pill" id="dash-btn-fc">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h10M7 14h6"/></svg>
+                <span>Vào học · Flashcard</span>
+              </button>
+              <button type="button" class="btn-mint-pill" onclick="openCompanionModal()">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-4.35-9-8.5C1 9 3 5 6.8 5c2.1 0 3.7 1.1 5.2 2.8C13.5 6.1 15.1 5 17.2 5 21 5 23 9 21 12.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                <span>Đổi bạn đồng hành</span>
+              </button>
             </div>
 
             <div class="hero-online-pill">
@@ -157,31 +164,39 @@
           </div>
         </div>
 
-        <!-- 4 Quick Stat Cards -->
+        <!-- 4 Quick Stat Cards (Crisp SVG Icons) -->
         <div class="dashboard-grid">
           <div class="stat-card" onclick="setPage('dictionary')" title="Xem toàn bộ từ điển">
-            <div class="stat-icon-badge stat-icon--teal">📖</div>
+            <div class="stat-icon-badge stat-icon--teal">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f3d38" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
             <div>
               <div class="stat-label">Kho từ điển</div>
               <div class="stat-sub">Tra cứu Hán – Pinyin – Việt</div>
             </div>
           </div>
           <div class="stat-card" onclick="setPage('quiz')" id="dash-btn-quiz" title="Làm bài kiểm tra">
-            <div class="stat-icon-badge stat-icon--crimson">🎯</div>
+            <div class="stat-icon-badge stat-icon--crimson">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c0392b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
             <div>
               <div class="stat-label">Luyện tập Quiz</div>
               <div class="stat-sub">4 chế độ thi phản xạ</div>
             </div>
           </div>
           <div class="stat-card stat-card--due" onclick="setPage('srs')" id="dash-btn-srs" title="Bấm để ôn tập ngay">
-            <div class="stat-icon-badge stat-icon--gold">🔁</div>
+            <div class="stat-icon-badge stat-icon--gold">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
             <div>
               <div class="stat-label">Cần ôn hôm nay: <strong id="dash-due" style="color:var(--crimson)">0</strong></div>
               <div class="stat-sub">Ôn tập ngắt quãng SRS</div>
             </div>
           </div>
           <div class="stat-card" id="dash-btn-reset" title="Đặt lại tiến độ học">
-            <div class="stat-icon-badge stat-icon--mint">🔄</div>
+            <div class="stat-icon-badge stat-icon--mint">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </div>
             <div>
               <div class="stat-label">Đặt lại tiến độ</div>
               <div class="stat-sub">Làm mới dữ liệu học</div>
@@ -192,24 +207,7 @@
         <!-- Widget: Thông báo & Bài tập từ Cô Giáo (Có Thỏ Bông báo tin) -->
         <div id="dash-class-widget" class="card class-widget-card" style="margin-bottom:28px">
           <div class="teacher-animal-banner">
-            <div class="teacher-bunny-wrap" aria-hidden="true">
-              <svg class="mascot-bob" viewBox="0 0 110 110" width="72" height="72">
-                <ellipse cx="38" cy="24" rx="10" ry="22" transform="rotate(-10 38 24)" fill="#FFFFFF" stroke="#c0392b" stroke-width="3"/>
-                <ellipse cx="38" cy="24" rx="5" ry="14" transform="rotate(-10 38 24)" fill="#FECDD3"/>
-                <ellipse cx="72" cy="24" rx="10" ry="22" transform="rotate(10 72 24)" fill="#FFFFFF" stroke="#c0392b" stroke-width="3"/>
-                <ellipse cx="72" cy="24" rx="5" ry="14" transform="rotate(10 72 24)" fill="#FECDD3"/>
-                <circle cx="55" cy="64" r="32" fill="#FFFFFF" stroke="#0f3d38" stroke-width="3"/>
-                <circle cx="43" cy="61" r="8" fill="#fef3c7" stroke="#0f3d38" stroke-width="2.2"/>
-                <circle cx="67" cy="61" r="8" fill="#fef3c7" stroke="#0f3d38" stroke-width="2.2"/>
-                <line x1="51" y1="61" x2="59" y2="61" stroke="#0f3d38" stroke-width="2.2"/>
-                <circle cx="43" cy="61" r="3" fill="#0f3d38"/>
-                <circle cx="67" cy="61" r="3" fill="#0f3d38"/>
-                <ellipse cx="33" cy="70" rx="5" ry="2.8" fill="#FDA4AF"/>
-                <ellipse cx="77" cy="70" rx="5" ry="2.8" fill="#FDA4AF"/>
-                <ellipse cx="55" cy="69" rx="3" ry="2" fill="#c0392b"/>
-                <path d="M50 74 Q55 79 60 74" fill="none" stroke="#0f3d38" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </div>
+            <div class="teacher-bunny-wrap" id="teacher-bunny-avatar" aria-hidden="true"></div>
             <div class="teacher-speech-bubble">
               <div class="widget-header">
                 <div>
@@ -218,8 +216,14 @@
                   <p class="widget-sub">Bài tập được giao và các thông báo mới nhất dành cho lớp mình</p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="tts-btn" onclick="openNotifModal()">🔔 Hộp thư lớp</button>
-                  <button class="tts-btn" onclick="openStudentSyncModal()">📥 Nhận bài từ cô</button>
+                  <button class="tts-btn" onclick="openNotifModal()">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Hộp thư lớp</span>
+                  </button>
+                  <button class="tts-btn" onclick="openStudentSyncModal()">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Nhận bài từ cô</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -300,9 +304,20 @@
                 <path d="M145,335 L230,295 L305,275 L340,215 L275,180 L410,145 L585,220 L690,205 L615,95" fill="none" stroke="#fef3c7" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
               </svg>
 
-              <!-- 9 Clickable Station Pins + Animated Train -->
+              <!-- 9 Clickable Station Pins + Illustrated Train -->
               <div id="map-station-pins"></div>
-              <div id="map-train-marker" class="map-train-marker" aria-hidden="true">🚆</div>
+              <div id="map-train-marker" class="map-train-marker" aria-hidden="true">
+                <svg viewBox="0 0 64 38" width="44" height="26">
+                  <rect x="6" y="8" width="52" height="20" rx="6" fill="#0f3d38" stroke="#f5d08a" stroke-width="2"/>
+                  <rect x="11" y="12" width="10" height="8" rx="2" fill="#fef3c7"/>
+                  <rect x="25" y="12" width="10" height="8" rx="2" fill="#fef3c7"/>
+                  <rect x="39" y="12" width="12" height="8" rx="2" fill="#fef3c7"/>
+                  <rect x="6" y="21" width="52" height="3" fill="#c0392b"/>
+                  <circle cx="16" cy="31" r="4" fill="#334e4b" stroke="#f5d08a" stroke-width="1.5"/>
+                  <circle cx="32" cy="31" r="4" fill="#334e4b" stroke="#f5d08a" stroke-width="1.5"/>
+                  <circle cx="48" cy="31" r="4" fill="#334e4b" stroke="#f5d08a" stroke-width="1.5"/>
+                </svg>
+              </div>
             </div>
           </div>
 
