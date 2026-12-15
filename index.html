@@ -3,144 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSK Cute Studio — Học tiếng Trung cùng BaoBao</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🐼</text></svg>" />
+  <title>Phương Thảo HSK — Lớp tiếng Trung HSK 3.0</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c0392b'/><text x='50%25' y='68%25' text-anchor='middle' font-size='56' fill='white' font-family='serif' font-weight='bold'>汉</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Quicksand:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="style.css?v=8.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css?v=9.0" />
 </head>
 <body>
 
 <div id="app">
 
-  <!-- ───── SIDEBAR ───── -->
-  <nav id="sidebar" aria-label="Điều hướng chính">
-    <div class="sidebar-logo">
-      <div class="logo-icon" id="sidebar-logo-icon" aria-hidden="true">
-        <!-- Cute Chibi Panda Face SVG -->
-        <svg viewBox="0 0 64 64" width="34" height="34">
-          <circle cx="16" cy="18" r="9" fill="#1E293B"/>
-          <circle cx="48" cy="18" r="9" fill="#1E293B"/>
-          <ellipse cx="32" cy="35" rx="23" ry="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-          <ellipse cx="22" cy="33" rx="5.5" ry="7" transform="rotate(-15 22 33)" fill="#1E293B"/>
-          <ellipse cx="42" cy="33" rx="5.5" ry="7" transform="rotate(15 42 33)" fill="#1E293B"/>
-          <circle cx="23" cy="31" r="2" fill="#FFFFFF"/>
-          <circle cx="41" cy="31" r="2" fill="#FFFFFF"/>
-          <ellipse cx="16" cy="41" rx="4" ry="2.2" fill="#FDA4AF"/>
-          <ellipse cx="48" cy="41" rx="4" ry="2.2" fill="#FDA4AF"/>
-          <ellipse cx="32" cy="39" rx="3.2" ry="2.2" fill="#1E293B"/>
-          <path d="M28 43 Q32 47 36 43" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div>
-        <div class="logo-text" id="sidebar-logo-text">HSK Cute</div>
-        <div class="logo-sub" id="sidebar-logo-sub">Học vui cùng BaoBao</div>
-      </div>
-    </div>
-
-    <!-- 1. SIDEBAR DÀNH CHO HỌC VIÊN -->
-    <div class="sidebar-nav" id="sidebar-nav-student">
-      <button class="nav-item" data-page="dashboard">
-        <span class="nav-icon" aria-hidden="true">🏡</span>
-        <span>Tổng quan</span>
-      </button>
-      <button class="nav-item" data-page="flashcard">
-        <span class="nav-icon" aria-hidden="true">🃏</span>
-        <span>Flashcard</span>
-      </button>
-      <button class="nav-item" data-page="quiz">
-        <span class="nav-icon" aria-hidden="true">🎯</span>
-        <span>Kiểm tra</span>
-      </button>
-      <button class="nav-item" data-page="dictionary">
-        <span class="nav-icon" aria-hidden="true">🔍</span>
-        <span>Từ điển</span>
-      </button>
-      <button class="nav-item" data-page="strokes">
-        <span class="nav-icon" aria-hidden="true">🖌️</span>
-        <span>Luyện viết chữ</span>
-      </button>
-      <button class="nav-item" data-page="srs">
-        <span class="nav-icon" aria-hidden="true">🌸</span>
-        <span>Ôn tập SRS</span>
-      </button>
-      <button class="nav-item" data-page="profile">
-        <span class="nav-icon" aria-hidden="true">🐾</span>
-        <span>Hồ sơ học viên</span>
-      </button>
-    </div>
-
-    <!-- 2. SIDEBAR DÀNH RIÊNG CHO GIÁO VIÊN QUẢN TRỊ -->
-    <div class="sidebar-nav hidden" id="sidebar-nav-teacher">
-      <button class="nav-item active" id="tnav-students" onclick="switchAdminSubPage('students')">
-        <span class="nav-icon" aria-hidden="true">🐾</span>
-        <span>Quản lý học viên</span>
-      </button>
-      <button class="nav-item" id="tnav-assignments" onclick="switchAdminSubPage('assignments')">
-        <span class="nav-icon" aria-hidden="true">📝</span>
-        <span>Giao &amp; Quản lý bài tập</span>
-      </button>
-      <button class="nav-item" id="tnav-announcements" onclick="switchAdminSubPage('announcements')">
-        <span class="nav-icon" aria-hidden="true">🐰</span>
-        <span>Thông báo lớp học</span>
-      </button>
-      <button class="nav-item nav-item--sky" onclick="openClassExportModal()">
-        <span class="nav-icon" aria-hidden="true">📤</span>
-        <span>Xuất gói Zalo lớp</span>
-      </button>
-      <button class="nav-item nav-item--emerald" onclick="openCreateAssignmentModal()">
-        <span class="nav-icon" aria-hidden="true">➕</span>
-        <span>Giao bài tập mới</span>
-      </button>
-      <button class="nav-item nav-item--violet" onclick="openCreateAnnouncementModal()">
-        <span class="nav-icon" aria-hidden="true">📢</span>
-        <span>Đăng thông báo mới</span>
-      </button>
-      <div class="sidebar-divider"></div>
-      <button class="nav-item nav-item--danger" onclick="Auth.logout()">
-        <span class="nav-icon" aria-hidden="true">🚪</span>
-        <span>Đăng xuất quản trị</span>
-      </button>
-    </div>
-
-    <!-- Student mini badge in sidebar -->
-    <div class="sidebar-user-card" id="sidebar-user-card" onclick="openAuthOrProfile()">
-      <div class="user-avatar-badge" id="sidebar-avatar">🐼</div>
-      <div class="user-info-text">
-        <div class="user-name-display" id="sidebar-name">Chưa đăng nhập</div>
-        <div class="user-sub-display" id="sidebar-sub">Bấm để đăng nhập / đăng ký</div>
-      </div>
-      <button class="sidebar-logout-btn hidden" id="sidebar-logout-btn" onclick="event.stopPropagation(); Auth.logout();" title="Đăng xuất khỏi tài khoản" aria-label="Đăng xuất">
-        🚪
-      </button>
-    </div>
-
-    <div class="sidebar-footer">phuongthaoHSK3.0@ 🌸</div>
-  </nav>
-
-  <!-- ───── MAIN ───── -->
-  <div id="main">
-
-    <!-- Top bar -->
-    <header id="topbar">
+  <!-- ───── TOP NAVBAR (Du Hoa Ký Style) ───── -->
+  <header id="topbar">
+    <div class="topbar-inner">
       <div class="topbar-left">
         <button id="hamburger" aria-label="Mở menu điều hướng">☰</button>
-        <span class="topbar-title">🏡 Tổng quan</span>
+        <div class="brand-lockup" onclick="setPage('dashboard')" style="cursor:pointer">
+          <div class="seal-stamp" id="sidebar-logo-icon" aria-hidden="true">汉</div>
+          <div>
+            <div class="brand-cn" id="sidebar-logo-text">方草汉语</div>
+            <div class="brand-sub" id="sidebar-logo-sub">PHƯƠNG THẢO HSK</div>
+          </div>
+        </div>
+        <span class="topbar-title hidden" aria-hidden="true">Tổng quan</span>
       </div>
+
+      <!-- Center Nav Links (Desktop) / Drawer (Mobile) -->
+      <nav id="sidebar" aria-label="Điều hướng chính">
+        <!-- 1. NAV DÀNH CHO HỌC VIÊN -->
+        <div class="sidebar-nav" id="sidebar-nav-student">
+          <button class="nav-item active" data-page="dashboard">Tổng quan</button>
+          <button class="nav-item" data-page="flashcard">Flashcard</button>
+          <button class="nav-item" data-page="quiz">Kiểm tra</button>
+          <button class="nav-item" data-page="dictionary">Từ điển</button>
+          <button class="nav-item" data-page="strokes">Tập viết</button>
+          <button class="nav-item" data-page="srs">Ôn SRS</button>
+          <button class="nav-item" data-page="profile">Hồ sơ</button>
+        </div>
+
+        <!-- 2. NAV DÀNH RIÊNG CHO GIÁO VIÊN QUẢN TRỊ -->
+        <div class="sidebar-nav hidden" id="sidebar-nav-teacher">
+          <button class="nav-item active" id="tnav-students" onclick="switchAdminSubPage('students')">👥 Học viên</button>
+          <button class="nav-item" id="tnav-assignments" onclick="switchAdminSubPage('assignments')">📝 Bài tập</button>
+          <button class="nav-item" id="tnav-announcements" onclick="switchAdminSubPage('announcements')">📢 Thông báo</button>
+          <button class="nav-item" onclick="openClassExportModal()">📤 Xuất Zalo</button>
+          <button class="nav-item" onclick="openCreateAssignmentModal()">➕ Giao bài</button>
+          <button class="nav-item" onclick="openCreateAnnouncementModal()">📣 Đăng tin</button>
+          <button class="nav-item nav-item--danger" onclick="Auth.logout()">🚪 Thoát</button>
+        </div>
+
+        <!-- Mobile-only user info inside drawer -->
+        <div class="sidebar-user-card mobile-only" id="sidebar-user-card" onclick="openAuthOrProfile()">
+          <div class="user-avatar-badge" id="sidebar-avatar">🐼</div>
+          <div class="user-info-text">
+            <div class="user-name-display" id="sidebar-name">Chưa đăng nhập</div>
+            <div class="user-sub-display" id="sidebar-sub">Bấm để đăng nhập / đăng ký</div>
+          </div>
+          <button class="sidebar-logout-btn hidden" id="sidebar-logout-btn" onclick="event.stopPropagation(); Auth.logout();" title="Đăng xuất">🚪</button>
+        </div>
+      </nav>
+
+      <!-- Right Action Pills -->
       <div class="topbar-right">
         <button class="companion-pill-btn" id="topbar-companion-btn" onclick="openCompanionModal()" title="Chọn bạn động vật đồng hành">
           <span id="topbar-companion-icon">🐼</span>
           <span id="topbar-companion-name">BaoBao</span>
         </button>
 
-        <button class="notif-bell-btn" id="btn-notif-bell" onclick="openNotifModal()" title="Thông báo từ cô giáo & Thỏ Bông" aria-label="Thông báo lớp học">
+        <button class="notif-bell-btn" id="btn-notif-bell" onclick="openNotifModal()" title="Thông báo từ cô giáo" aria-label="Thông báo lớp học">
           <span class="bell-emoji">🔔</span>
           <span class="notif-badge hidden" id="notif-badge">0</span>
         </button>
 
         <button class="level-select" id="level-btn">
-          <span>🎀 Cấp độ:</span> <span id="level-label">Tất cả</span> ▾
+          <span>Cấp độ:</span> <span id="level-label">Tất cả</span> ▾
         </button>
 
         <button class="user-top-btn" id="topbar-user-btn" onclick="openAuthOrProfile()" title="Tài khoản học viên">
@@ -149,156 +86,166 @@
         </button>
 
         <button class="action-btn warn hidden" id="topbar-logout-btn" onclick="Auth.logout()" title="Đăng xuất tài khoản">
-          🚪 Đăng xuất
+          Đăng xuất
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Content -->
+  <!-- ───── MAIN CONTENT ───── -->
+  <div id="main">
     <main id="content">
 
-      <!-- ══ PAGE: DASHBOARD ══ -->
+      <!-- ══ PAGE: DASHBOARD (Du Hoa Ký Hero + Cards) ══ -->
       <section id="page-dashboard" class="page-section">
-        <!-- Cute Mascot Hero Banner -->
-        <div class="hero-banner">
-          <div class="hero-mascot-wrap" id="hero-mascot-wrap" aria-hidden="true">
-            <!-- Cute Waving Panda BaoBao SVG -->
-            <svg class="mascot-bob" viewBox="0 0 120 120" width="106" height="106">
-              <circle cx="28" cy="30" r="15" fill="#1E293B"/>
-              <circle cx="92" cy="30" r="15" fill="#1E293B"/>
-              <ellipse cx="60" cy="64" rx="42" ry="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
-              <ellipse cx="42" cy="59" rx="10" ry="13" transform="rotate(-14 42 59)" fill="#1E293B"/>
-              <ellipse cx="78" cy="59" rx="10" ry="13" transform="rotate(14 78 59)" fill="#1E293B"/>
-              <circle cx="44" cy="56" r="3.6" fill="#FFFFFF"/>
-              <circle cx="76" cy="56" r="3.6" fill="#FFFFFF"/>
-              <circle cx="46" cy="61" r="1.4" fill="#FFFFFF"/>
-              <circle cx="74" cy="61" r="1.4" fill="#FFFFFF"/>
-              <ellipse cx="29" cy="73" rx="7" ry="4" fill="#FDA4AF"/>
-              <ellipse cx="91" cy="73" rx="7" ry="4" fill="#FDA4AF"/>
-              <ellipse cx="60" cy="70" rx="5.5" ry="3.8" fill="#1E293B"/>
-              <path d="M53 77 Q60 84 67 77" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-              <path d="M95 88 Q112 72 108 92 Q98 96 95 88Z" fill="#34D399" stroke="#059669" stroke-width="2"/>
-            </svg>
+
+        <!-- Hero Section (Mint-to-Cream Gradient, 2-column Asymmetric + Postcard) -->
+        <div class="hero-section">
+          <div class="hero-left">
+            <div class="hero-eyebrow" id="hero-kicker">方草汉语 · Lớp tiếng Trung cô Phương Thảo</div>
+            <h1 class="hero-h1" id="hero-heading">Học tiếng Trung chuẩn HSK 3.0 cùng bạn đồng hành</h1>
+            <p class="hero-desc" id="hero-sub">Từ những nét bút đầu tiên đến giao tiếp lưu loát: Flashcard thông minh, ôn tập ngắt quãng SRS, luyện viết bút thuận và bài tập từ cô giáo.</p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn-crimson-pill" id="dash-btn-fc">🚀 Vào học · Flashcard</button>
+              <button type="button" class="btn-mint-pill" onclick="openCompanionModal()">🐾 Đổi bạn đồng hành</button>
+            </div>
+
+            <div class="hero-online-pill">
+              <span class="online-dot"></span>
+              <span>Sẵn sàng học ngay · Đồng bộ SQLite &amp; Flashcard HSK 1–9</span>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hero-metric"><strong id="dash-total">0</strong><span>từ vựng HSK</span></div>
+              <div class="hero-metric"><strong id="dash-learned">0</strong><span>từ đã thuộc</span></div>
+              <div class="hero-metric"><strong id="dash-streak">0</strong><span>ngày liên tiếp 🔥</span></div>
+            </div>
           </div>
-          <div class="hero-banner-text">
-            <div class="hero-kicker" id="hero-kicker">🌸 Đồng hành cùng BaoBao</div>
-            <h1 class="hero-heading" id="hero-heading">Chào bạn nhỏ! Hôm nay mình học tiếng Trung nhé!</h1>
-            <p class="hero-sub" id="hero-sub">Mỗi ngày lật vài thẻ Flashcard, ôn tập SRS và nhận sao thưởng cùng các bạn thú cưng siêu đáng yêu.</p>
-            <button type="button" class="hero-companion-btn" onclick="openCompanionModal()">🐾 Đổi bạn đồng hành</button>
+
+          <!-- Tilted Postcard Visual -->
+          <div class="hero-right">
+            <div class="postcard-card">
+              <div class="postcard-scene">
+                <!-- Scenic Karst Mountains + Pagoda + Companion SVG -->
+                <svg class="postcard-bg-svg" viewBox="0 0 420 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+                      <stop offset="60%" stop-color="#d1fae5" stop-opacity="0.7"/>
+                      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.85"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="420" height="230" fill="url(#skyGrad)"/>
+                  <circle cx="310" cy="65" r="34" fill="#fef3c7" opacity="0.85"/>
+                  <path d="M0 175 Q65 90 130 175 T260 175 T420 160 L420 230 L0 230Z" fill="#6ee7b7" opacity="0.45"/>
+                  <path d="M30 190 Q110 70 195 190 T360 185 L420 195 L420 230 L0 230Z" fill="#34d399" opacity="0.5"/>
+                  <rect x="0" y="185" width="420" height="45" fill="#0f3d38" opacity="0.16"/>
+                  <!-- Traditional Pavilion -->
+                  <path d="M312 145 L370 145 L358 130 L324 130Z" fill="#991b1b"/>
+                  <rect x="326" y="145" width="30" height="28" fill="#fef3c7"/>
+                  <rect x="322" y="145" width="4" height="28" fill="#7f1d1d"/>
+                  <rect x="356" y="145" width="4" height="28" fill="#7f1d1d"/>
+                </svg>
+                <div class="postcard-calligraphy">学而时习之</div>
+                <div class="postcard-mascot" id="hero-mascot-wrap" aria-hidden="true"></div>
+              </div>
+              <div class="postcard-caption">
+                <span>游学汉语 · Chinh phục HSK 1–9 cùng thú cưng</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-calligraphy" aria-hidden="true">加油!</div>
         </div>
 
-        <!-- 4 KPI Bento Cards -->
+        <!-- 4 Quick Stat Cards -->
         <div class="dashboard-grid">
-          <div class="stat-card stat-card--total" onclick="setPage('dictionary')" title="Xem toàn bộ từ điển">
-            <div class="stat-top">
-              <div class="stat-icon-box stat-icon-box--sky">🦉</div>
-              <span class="stat-chip">Từ điển</span>
+          <div class="stat-card" onclick="setPage('dictionary')" title="Xem toàn bộ từ điển">
+            <div class="stat-icon-badge stat-icon--teal">📖</div>
+            <div>
+              <div class="stat-label">Kho từ điển</div>
+              <div class="stat-sub">Tra cứu Hán – Pinyin – Việt</div>
             </div>
-            <div class="stat-value" id="dash-total">0</div>
-            <div class="stat-label">Tổng số từ vựng</div>
           </div>
-
-          <div class="stat-card stat-card--learned" onclick="setPage('flashcard')" title="Học từ đã thuộc">
-            <div class="stat-top">
-              <div class="stat-icon-box stat-icon-box--emerald">🐸</div>
-              <span class="stat-chip stat-chip--emerald">Đã thuộc</span>
+          <div class="stat-card" onclick="setPage('quiz')" id="dash-btn-quiz" title="Làm bài kiểm tra">
+            <div class="stat-icon-badge stat-icon--crimson">🎯</div>
+            <div>
+              <div class="stat-label">Luyện tập Quiz</div>
+              <div class="stat-sub">4 chế độ thi phản xạ</div>
             </div>
-            <div class="stat-value" id="dash-learned">0</div>
-            <div class="stat-label">Từ đã ghi nhớ</div>
           </div>
-
-          <div class="stat-card stat-card--due" onclick="setPage('srs')" title="Bấm để ôn tập ngay">
-            <div class="stat-top">
-              <div class="stat-icon-box stat-icon-box--rose">🐱</div>
-              <span class="stat-chip stat-chip--rose">Nhắc ôn</span>
+          <div class="stat-card stat-card--due" onclick="setPage('srs')" id="dash-btn-srs" title="Bấm để ôn tập ngay">
+            <div class="stat-icon-badge stat-icon--gold">🔁</div>
+            <div>
+              <div class="stat-label">Cần ôn hôm nay: <strong id="dash-due" style="color:var(--crimson)">0</strong></div>
+              <div class="stat-sub">Ôn tập ngắt quãng SRS</div>
             </div>
-            <div class="stat-value" id="dash-due">0</div>
-            <div class="stat-label">Cần ôn hôm nay</div>
           </div>
-
-          <div class="stat-card stat-card--streak" title="Chuỗi ngày học liên tục">
-            <div class="stat-top">
-              <div class="stat-icon-box stat-icon-box--amber">🦊</div>
-              <span class="stat-chip stat-chip--amber">Streak 🔥</span>
+          <div class="stat-card" id="dash-btn-reset" title="Đặt lại tiến độ học">
+            <div class="stat-icon-badge stat-icon--mint">🔄</div>
+            <div>
+              <div class="stat-label">Đặt lại tiến độ</div>
+              <div class="stat-sub">Làm mới dữ liệu học</div>
             </div>
-            <div class="stat-value" id="dash-streak">0</div>
-            <div class="stat-label">Ngày liên tiếp</div>
           </div>
-        </div><!-- /dashboard-grid -->
+        </div>
 
-        <!-- Widget: Thông báo & Bài tập từ Giáo viên (Có Thỏ Bông thông báo) -->
+        <!-- Widget: Thông báo & Bài tập từ Cô Giáo (Có Thỏ Bông báo tin) -->
         <div id="dash-class-widget" class="card class-widget-card" style="margin-bottom:28px">
           <div class="teacher-animal-banner">
             <div class="teacher-bunny-wrap" aria-hidden="true">
-              <!-- Cute Teacher Bunny Messenger SVG -->
-              <svg class="mascot-bob" viewBox="0 0 110 110" width="76" height="76">
-                <!-- Long Bunny Ears -->
-                <ellipse cx="38" cy="24" rx="10" ry="22" transform="rotate(-10 38 24)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3"/>
+              <svg class="mascot-bob" viewBox="0 0 110 110" width="72" height="72">
+                <ellipse cx="38" cy="24" rx="10" ry="22" transform="rotate(-10 38 24)" fill="#FFFFFF" stroke="#c0392b" stroke-width="3"/>
                 <ellipse cx="38" cy="24" rx="5" ry="14" transform="rotate(-10 38 24)" fill="#FECDD3"/>
-                <ellipse cx="72" cy="24" rx="10" ry="22" transform="rotate(10 72 24)" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3"/>
+                <ellipse cx="72" cy="24" rx="10" ry="22" transform="rotate(10 72 24)" fill="#FFFFFF" stroke="#c0392b" stroke-width="3"/>
                 <ellipse cx="72" cy="24" rx="5" ry="14" transform="rotate(10 72 24)" fill="#FECDD3"/>
-                <!-- Face -->
-                <circle cx="55" cy="64" r="32" fill="#FFFFFF" stroke="#FF5C8A" stroke-width="3"/>
-                <!-- Cute Glasses -->
-                <circle cx="43" cy="61" r="8" fill="#FFF1F2" stroke="#1E293B" stroke-width="2.2"/>
-                <circle cx="67" cy="61" r="8" fill="#FFF1F2" stroke="#1E293B" stroke-width="2.2"/>
-                <line x1="51" y1="61" x2="59" y2="61" stroke="#1E293B" stroke-width="2.2"/>
-                <!-- Eyes -->
-                <circle cx="43" cy="61" r="3" fill="#1E293B"/>
-                <circle cx="67" cy="61" r="3" fill="#1E293B"/>
-                <!-- Blush & Smile -->
+                <circle cx="55" cy="64" r="32" fill="#FFFFFF" stroke="#0f3d38" stroke-width="3"/>
+                <circle cx="43" cy="61" r="8" fill="#fef3c7" stroke="#0f3d38" stroke-width="2.2"/>
+                <circle cx="67" cy="61" r="8" fill="#fef3c7" stroke="#0f3d38" stroke-width="2.2"/>
+                <line x1="51" y1="61" x2="59" y2="61" stroke="#0f3d38" stroke-width="2.2"/>
+                <circle cx="43" cy="61" r="3" fill="#0f3d38"/>
+                <circle cx="67" cy="61" r="3" fill="#0f3d38"/>
                 <ellipse cx="33" cy="70" rx="5" ry="2.8" fill="#FDA4AF"/>
                 <ellipse cx="77" cy="70" rx="5" ry="2.8" fill="#FDA4AF"/>
-                <ellipse cx="55" cy="69" rx="3" ry="2" fill="#FF5C8A"/>
-                <path d="M50 74 Q55 79 60 74" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="55" cy="69" rx="3" ry="2" fill="#c0392b"/>
+                <path d="M50 74 Q55 79 60 74" fill="none" stroke="#0f3d38" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="teacher-speech-bubble">
-              <div class="widget-header" style="margin-bottom:0">
+              <div class="widget-header">
                 <div>
-                  <h3 class="widget-heading">🐰 Thỏ Bông báo tin từ Cô Phương Thảo!</h3>
-                  <p class="widget-sub">Xem bài tập cô giao và thông báo mới nhất của lớp mình nhé</p>
+                  <div class="eyebrow-mini">班主任通知 · BẢNG TIN LỚP HỌC</div>
+                  <h3 class="widget-heading">Thỏ Bông báo tin từ Cô Phương Thảo</h3>
+                  <p class="widget-sub">Bài tập được giao và các thông báo mới nhất dành cho lớp mình</p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="tts-btn" onclick="openNotifModal()">🔔 Bảng tin lớp</button>
-                  <button class="tts-btn" onclick="openStudentSyncModal()" title="Nhập mã bài tập từ cô giáo">📥 Nhận bài tập từ cô</button>
+                  <button class="tts-btn" onclick="openNotifModal()">🔔 Hộp thư lớp</button>
+                  <button class="tts-btn" onclick="openStudentSyncModal()">📥 Nhận bài từ cô</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div id="dash-assignments-container" class="assignments-bento">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="dash-assignments-container" class="assignments-bento"></div>
         </div>
 
-        <div class="section-title">🌈 Tiến độ chinh phục 9 cấp độ HSK</div>
+        <div class="section-header-center">
+          <div class="eyebrow-mini">HSK 1 – 9 ROADMAP</div>
+          <h2 class="section-heading">Lộ trình chinh phục 9 cấp độ HSK</h2>
+        </div>
         <div class="hsk-levels-grid" id="dash-levels"></div>
-
-        <div class="section-title">✨ Bắt đầu phiên học nhanh</div>
-        <div class="quick-actions">
-          <button class="action-btn primary"   id="dash-btn-fc">🃏 Học Flashcard</button>
-          <button class="action-btn secondary" id="dash-btn-quiz">🎯 Làm bài quiz</button>
-          <button class="action-btn success"   id="dash-btn-srs">🌸 Ôn tập SRS</button>
-          <button class="action-btn warn"      id="dash-btn-reset">🔄 Đặt lại tiến độ</button>
-        </div>
       </section>
 
       <!-- ══ PAGE: FLASHCARD ══ -->
       <section id="page-flashcard" class="page-section hidden">
         <div class="flashcard-header">
-          <div class="fc-counter-pill">
-            🐾 <span id="fc-counter">0 / 0</span>
-          </div>
+          <div class="fc-counter-pill">Thẻ <span id="fc-counter">0 / 0</span></div>
           <div class="flashcard-controls">
             <button class="fc-btn" id="btn-prev">← Trước</button>
             <button class="fc-btn" id="btn-next">Sau →</button>
-            <button class="fc-btn" id="btn-shuffle">🎲 Ngẫu nhiên</button>
+            <button class="fc-btn" id="btn-shuffle">🔀 Ngẫu nhiên</button>
             <button class="fc-btn active" id="btn-pinyin">拼 Pinyin</button>
             <button class="fc-btn" id="btn-tts">🔊 Nghe</button>
-            <button class="fc-btn fc-btn--accent" id="btn-fc-write">🖌️ Tập viết</button>
+            <button class="fc-btn" id="btn-fc-write">✍️ Tập viết</button>
           </div>
         </div>
 
@@ -306,10 +253,8 @@
           <div class="progress-bar-fill" id="fc-progress-fill" style="width:0%"></div>
         </div>
 
-        <!-- The flip card -->
         <div class="card-scene" id="fc-scene">
           <div class="card-wrap" id="fc-card-wrap">
-            <!-- Front -->
             <div class="card-face card-front">
               <span class="card-level-badge" id="fc-level-label">HSK 1</span>
               <span class="card-type-badge"  id="fc-type-badge">n</span>
@@ -318,9 +263,8 @@
                 <div class="card-hanzi" id="fc-hanzi">你好</div>
               </div>
               <div class="card-pinyin-front" id="fc-pinyin-f">nǐ hǎo</div>
-              <div class="card-hint">Chạm vào thẻ để Mèo Mochi lật xem nghĩa nha 🐾</div>
+              <div class="card-hint">Chạm vào thẻ để lật xem nghĩa</div>
             </div>
-            <!-- Back -->
             <div class="card-face card-back">
               <div class="card-pinyin-back" id="fc-pinyin-b">nǐ hǎo</div>
               <div class="card-meaning"     id="fc-meaning">xin chào</div>
@@ -333,33 +277,27 @@
           </div>
         </div>
 
-        <!-- Action buttons -->
         <div class="card-actions">
           <button class="card-action-btn btn-again" id="btn-again">
-            <span class="btn-icon">😿</span>
-            <span>Chưa biết</span>
+            <span class="btn-icon">✗</span><span>Chưa biết</span>
           </button>
           <button class="card-action-btn btn-skip" id="btn-skip">
-            <span class="btn-icon">🐾</span>
-            <span>Bỏ qua</span>
+            <span class="btn-icon">→</span><span>Bỏ qua</span>
           </button>
           <button class="card-action-btn btn-know" id="btn-know">
-            <span class="btn-icon">😸</span>
-            <span>Đã biết</span>
+            <span class="btn-icon">✓</span><span>Đã biết</span>
           </button>
         </div>
       </section>
 
       <!-- ══ PAGE: QUIZ ══ -->
       <section id="page-quiz" class="page-section hidden">
-
-        <!-- 1. QUIZ LOBBY / SETUP -->
-        <div id="quiz-lobby" class="card quiz-lobby-card">
+        <div id="quiz-lobby" class="card">
           <div class="quiz-lobby-header">
-            <div class="quiz-lobby-mascot" id="quiz-lobby-mascot" aria-hidden="true">🐶✨</div>
-            <div class="quiz-lobby-badge" id="quiz-lobby-badge">Đấu trường cùng bạn đồng hành</div>
-            <h2 class="quiz-lobby-title">Trung Tâm Kiểm Tra HSK</h2>
-            <p class="quiz-lobby-sub">Chọn cấp độ và dạng bài để cùng Cún Shiba ghi điểm thật cao nhé!</p>
+            <div class="quiz-lobby-mascot" id="quiz-lobby-mascot" aria-hidden="true">🐼✨</div>
+            <div class="eyebrow-mini" id="quiz-lobby-badge">Đấu trường cùng bạn đồng hành</div>
+            <h2 class="section-heading" style="margin-bottom:6px">Trung Tâm Kiểm Tra HSK</h2>
+            <p class="text-muted" style="font-size:14px">Tùy chỉnh cấp độ, dạng câu hỏi và số lượng câu để luyện phản xạ</p>
           </div>
 
           <div class="quiz-lobby-grid">
@@ -384,31 +322,19 @@
               <div class="quiz-mode-stack" id="quiz-mode-options">
                 <button class="quiz-mode-btn active" data-mode="hanzi_to_meaning">
                   <span class="quiz-mode-glyph">汉 ➔ VI</span>
-                  <div class="quiz-mode-text">
-                    <div class="quiz-mode-name">Chữ Hán ➔ Nghĩa Tiếng Việt</div>
-                    <div class="quiz-mode-desc">Nhìn chữ Hán, chọn nghĩa tiếng Việt đúng</div>
-                  </div>
+                  <div><div class="quiz-mode-name">Chữ Hán ➔ Nghĩa Tiếng Việt</div><div class="quiz-mode-desc">Nhìn chữ Hán, chọn nghĩa tiếng Việt đúng</div></div>
                 </button>
                 <button class="quiz-mode-btn" data-mode="meaning_to_hanzi">
                   <span class="quiz-mode-glyph">VI ➔ 汉</span>
-                  <div class="quiz-mode-text">
-                    <div class="quiz-mode-name">Nghĩa Tiếng Việt ➔ Chữ Hán</div>
-                    <div class="quiz-mode-desc">Nhìn nghĩa tiếng Việt, chọn chữ Hán đúng</div>
-                  </div>
+                  <div><div class="quiz-mode-name">Nghĩa Tiếng Việt ➔ Chữ Hán</div><div class="quiz-mode-desc">Nhìn nghĩa tiếng Việt, chọn chữ Hán đúng</div></div>
                 </button>
                 <button class="quiz-mode-btn" data-mode="hanzi_to_pinyin">
                   <span class="quiz-mode-glyph">汉 ➔ 拼</span>
-                  <div class="quiz-mode-text">
-                    <div class="quiz-mode-name">Chữ Hán ➔ Phiên âm Pinyin</div>
-                    <div class="quiz-mode-desc">Luyện nhận diện thanh điệu và pinyin</div>
-                  </div>
+                  <div><div class="quiz-mode-name">Chữ Hán ➔ Phiên âm Pinyin</div><div class="quiz-mode-desc">Luyện nhận diện thanh điệu và pinyin</div></div>
                 </button>
                 <button class="quiz-mode-btn" data-mode="listening">
                   <span class="quiz-mode-glyph">🔊 ➔ 汉</span>
-                  <div class="quiz-mode-text">
-                    <div class="quiz-mode-name">Luyện nghe phát âm ➔ Chọn từ</div>
-                    <div class="quiz-mode-desc">Nghe giọng phát âm và chọn chữ Hán đúng</div>
-                  </div>
+                  <div><div class="quiz-mode-name">Luyện nghe phát âm ➔ Chọn từ</div><div class="quiz-mode-desc">Nghe giọng phát âm và chọn chữ Hán đúng</div></div>
                 </button>
               </div>
             </div>
@@ -424,14 +350,11 @@
             </div>
           </div>
 
-          <div class="quiz-start-wrap">
-            <button class="action-btn primary quiz-start-cta" id="btn-start-quiz">
-              🚀 Bắt Đầu Làm Bài
-            </button>
+          <div style="text-align:center">
+            <button class="btn-crimson-pill" id="btn-start-quiz" style="padding:15px 40px;font-size:16px">🚀 Bắt Đầu Làm Bài</button>
           </div>
         </div>
 
-        <!-- 2. QUIZ GAMEPLAY -->
         <div id="quiz-body" class="hidden">
           <div class="quiz-meta" style="justify-content:space-between">
             <div style="display:flex;align-items:center;gap:12px">
@@ -440,74 +363,45 @@
             </div>
             <button class="fc-btn" id="btn-quit-quiz">✕ Thoát bài thi</button>
           </div>
-
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="quiz-progress-fill" style="width:0%"></div>
-          </div>
-
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quiz-progress-fill" style="width:0%"></div></div>
           <div class="quiz-question-card">
             <div class="quiz-type-label" id="quiz-type-label">Chọn nghĩa đúng của từ sau</div>
             <div class="quiz-hanzi" id="quiz-hanzi">你好</div>
             <div class="quiz-pinyin" id="quiz-pinyin">nǐ hǎo</div>
-            <div style="margin-top:16px" id="quiz-audio-wrap">
-              <button class="tts-btn" id="quiz-tts-btn">🔊 Nghe lại</button>
-            </div>
+            <div style="margin-top:16px" id="quiz-audio-wrap"><button class="tts-btn" id="quiz-tts-btn">🔊 Nghe lại</button></div>
           </div>
-
           <div class="quiz-options" id="quiz-options"></div>
-
           <div class="quiz-feedback" id="quiz-feedback"></div>
-
           <button class="quiz-next-btn" id="quiz-next-btn">Câu tiếp theo (Space / Enter) →</button>
         </div>
 
-        <!-- 3. QUIZ RESULT -->
         <div id="quiz-result" class="card quiz-result hidden">
           <div class="result-emoji" id="result-emoji">🎉</div>
           <div class="result-title" id="result-title">Xuất sắc!</div>
           <div class="result-subtitle" id="result-subtitle"></div>
           <div class="result-stats">
-            <div class="result-stat">
-              <div class="rs-val" id="result-score" style="color:var(--green)">0</div>
-              <div class="rs-lbl">Đúng</div>
-            </div>
-            <div class="result-stat">
-              <div class="rs-val" id="result-total" style="color:var(--text-muted)">0</div>
-              <div class="rs-lbl">Tổng câu</div>
-            </div>
-            <div class="result-stat">
-              <div class="rs-val" id="result-pct" style="color:var(--brand)">0%</div>
-              <div class="rs-lbl">Điểm số</div>
-            </div>
+            <div class="result-stat"><div class="rs-val" id="result-score" style="color:var(--green)">0</div><div class="rs-lbl">Đúng</div></div>
+            <div class="result-stat"><div class="rs-val" id="result-total" style="color:var(--text-muted)">0</div><div class="rs-lbl">Tổng câu</div></div>
+            <div class="result-stat"><div class="rs-val" id="result-pct" style="color:var(--crimson)">0%</div><div class="rs-lbl">Điểm số</div></div>
           </div>
-
           <div style="text-align:left;margin-bottom:28px">
             <h3 class="section-title">📋 Chi tiết bài làm</h3>
             <div id="quiz-review-list" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding-right:6px"></div>
           </div>
-
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-            <button class="action-btn primary" id="quiz-restart">🔄 Làm bài mới</button>
-            <button class="action-btn secondary" id="quiz-retry-wrong" style="display:none">⚠️ Ôn lại câu sai</button>
-            <button class="action-btn" style="background:var(--surface2);border:1px solid var(--border)" onclick="setPage('flashcard')">🃏 Sang Flashcard</button>
+            <button class="btn-crimson-pill" id="quiz-restart">🔄 Làm bài mới</button>
+            <button class="btn-mint-pill" id="quiz-retry-wrong" style="display:none">⚠️ Ôn lại câu sai</button>
+            <button class="btn-mint-pill" onclick="setPage('flashcard')">📚 Sang Flashcard</button>
           </div>
         </div>
-
       </section>
 
       <!-- ══ PAGE: DICTIONARY ══ -->
       <section id="page-dictionary" class="page-section hidden">
         <div class="dict-search-wrap">
           <span class="dict-search-icon" aria-hidden="true">🔍</span>
-          <input
-            class="dict-search"
-            id="dict-input"
-            type="text"
-            placeholder="Tìm theo chữ Hán, pinyin hoặc nghĩa tiếng Việt…"
-            autocomplete="off"
-          />
+          <input class="dict-search" id="dict-input" type="text" placeholder="Tìm theo chữ Hán, pinyin hoặc nghĩa tiếng Việt…" autocomplete="off" />
         </div>
-
         <div class="dict-filters">
           <button class="filter-chip active" data-level="all">Tất cả</button>
           <button class="filter-chip" data-level="1">HSK 1</button>
@@ -521,14 +415,13 @@
           <button class="filter-chip" data-level="9">HSK 9</button>
           <span id="dict-count" style="margin-left:auto;font-size:12px;color:var(--text-muted);font-weight:700"></span>
         </div>
-
         <div class="dict-results" id="dict-results"></div>
       </section>
 
-      <!-- ══ PAGE: STROKES (LUYỆN VIẾT & BỘ THỦ) ══ -->
+      <!-- ══ PAGE: STROKES ══ -->
       <section id="page-strokes" class="page-section hidden">
         <div class="dict-filters stroke-subtabs">
-          <button class="filter-chip active" id="tab-btn-practice" onclick="switchStrokeTab('practice')">🖌️ Tập viết chữ Hán</button>
+          <button class="filter-chip active" id="tab-btn-practice" onclick="switchStrokeTab('practice')">✍️ Tập viết chữ Hán</button>
           <button class="filter-chip" id="tab-btn-radicals" onclick="switchStrokeTab('radicals')">📖 214 Bộ thủ chữ Hán</button>
           <button class="filter-chip" id="tab-btn-rules" onclick="switchStrokeTab('rules')">📜 8 Quy tắc bút thuận</button>
         </div>
@@ -540,7 +433,7 @@
                 <label class="form-label">NHẬP CHỮ HÁN BẤT KỲ ĐỂ TẬP VIẾT:</label>
                 <div style="display:flex;gap:10px">
                   <input type="text" id="stroke-char-input" value="你" maxlength="2" class="stroke-char-input" />
-                  <button class="action-btn primary" id="btn-load-stroke-char">🔍 Nạp chữ viết</button>
+                  <button class="btn-crimson-pill" id="btn-load-stroke-char">🔍 Nạp chữ viết</button>
                 </div>
               </div>
               <div style="flex:2;min-width:300px">
@@ -566,35 +459,35 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
             <div class="card" style="text-align:center">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-                <span class="badge" style="background:var(--brand-light);color:var(--brand)">Nét chuẩn hoạt họa</span>
+                <span class="badge" style="background:var(--crimson-light);color:var(--crimson)">Nét chuẩn hoạt họa</span>
                 <button class="tts-btn" id="btn-stroke-tts">🔊 Nghe phát âm</button>
               </div>
               <div style="margin-bottom:16px;display:flex;justify-content:center;gap:18px;align-items:baseline">
                 <span id="stroke-info-hanzi" style="font-size:38px;font-weight:900;font-family:var(--font-cn)">你</span>
-                <span id="stroke-info-pinyin" style="font-size:22px;font-weight:700;color:var(--brand)">nǐ</span>
+                <span id="stroke-info-pinyin" style="font-size:22px;font-weight:700;color:var(--crimson)">nǐ</span>
                 <span id="stroke-info-meaning" style="font-size:15px;color:var(--text-secondary);font-weight:600">bạn, anh, chị</span>
               </div>
               <div id="hanzi-writer-box" class="tianzige-box" style="margin:0 auto 20px;width:260px;height:260px"></div>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-                <button class="action-btn primary" id="btn-animate-stroke">▶ Chạy nét viết</button>
-                <button class="action-btn secondary" id="btn-loop-stroke">🔂 Lặp lại</button>
-                <button class="action-btn success" id="btn-quiz-stroke">🎯 Đố nét viết</button>
+                <button class="btn-crimson-pill" id="btn-animate-stroke" style="padding:10px 18px;font-size:13px">▶ Chạy nét</button>
+                <button class="btn-mint-pill" id="btn-loop-stroke" style="padding:10px 16px;font-size:13px">🔂 Lặp lại</button>
+                <button class="btn-mint-pill" id="btn-quiz-stroke" style="padding:10px 16px;font-size:13px">🎯 Đố nét</button>
               </div>
             </div>
 
             <div class="card" style="text-align:center">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-                <span class="badge" style="background:var(--green-light);color:var(--green)">Bảng tập viết tay tự do</span>
+                <span class="badge" style="background:var(--mint-light);color:var(--pine)">Bảng tập viết tay tự do</span>
                 <span style="font-size:12px;color:var(--text-muted)">Vẽ bằng chuột / cảm ứng</span>
               </div>
               <div class="canvas-wrap" style="position:relative;margin:0 auto 20px;width:260px;height:260px">
-                <div id="canvas-watermark" style="position:absolute;inset:0;display:grid;place-items:center;font-size:170px;font-family:var(--font-cn);color:rgba(255,92,138,0.22);pointer-events:none;user-select:none;z-index:1">你</div>
+                <div id="canvas-watermark" style="position:absolute;inset:0;display:grid;place-items:center;font-size:170px;font-family:var(--font-cn);color:rgba(15,61,56,0.14);pointer-events:none;user-select:none;z-index:1">你</div>
                 <canvas id="stroke-canvas" width="260" height="260" style="position:relative;z-index:2;background:transparent;cursor:crosshair;touch-action:none;display:block;width:260px;height:260px"></canvas>
               </div>
               <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
-                <button class="action-btn" id="btn-clear-canvas" style="background:var(--surface2);border:1px solid var(--border)">🧹 Xóa nét vẽ</button>
+                <button class="fc-btn" id="btn-clear-canvas">🧹 Xóa nét</button>
                 <button class="fc-btn active" id="btn-color-black" onclick="setCanvasColor('#0F172A')">⚫ Đen</button>
-                <button class="fc-btn" id="btn-color-red" onclick="setCanvasColor('#E11D48')">🔴 Đỏ</button>
+                <button class="fc-btn" id="btn-color-red" onclick="setCanvasColor('#c0392b')">🔴 Đỏ</button>
                 <button class="fc-btn" id="btn-color-blue" onclick="setCanvasColor('#0284C7')">🔵 Xanh</button>
                 <button class="fc-btn" id="btn-toggle-watermark">👁️ Nét mờ</button>
               </div>
@@ -605,9 +498,7 @@
         <div id="stroke-tab-radicals" class="hidden">
           <div class="card" style="margin-bottom:20px">
             <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-              <div style="flex:1;min-width:240px">
-                <input type="text" class="dict-search" id="radical-search-input" placeholder="Tìm theo bộ thủ, pinyin, tên Hán Việt hoặc nghĩa..." style="padding-left:18px" />
-              </div>
+              <div style="flex:1;min-width:240px"><input type="text" class="dict-search" id="radical-search-input" placeholder="Tìm theo bộ thủ, pinyin, tên Hán Việt hoặc nghĩa..." style="padding-left:18px" /></div>
               <span id="radical-count" style="font-size:13px;color:var(--text-muted);font-weight:700">214 bộ thủ</span>
             </div>
           </div>
@@ -619,12 +510,12 @@
         </div>
       </section>
 
-      <!-- ══ PAGE: SRS (ÔN TẬP NGẮT QUÃNG) ══ -->
+      <!-- ══ PAGE: SRS ══ -->
       <section id="page-srs" class="page-section hidden">
         <div id="srs-content"></div>
       </section>
 
-      <!-- ══ PAGE: PROFILE (HỒ SƠ HỌC VIÊN) ══ -->
+      <!-- ══ PAGE: PROFILE ══ -->
       <section id="page-profile" class="page-section hidden">
         <div class="card profile-header-card" style="margin-bottom:24px">
           <div class="profile-hero">
@@ -632,106 +523,70 @@
             <div class="profile-hero-info">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <h2 class="profile-name" id="prof-name">Chưa đăng nhập</h2>
-                <span class="badge" id="prof-username-badge" style="background:var(--brand-light);color:var(--brand)">@khach</span>
-                <span class="badge" id="prof-status-badge" style="background:var(--green-light);color:var(--green)">● Sẵn sàng học</span>
+                <span class="badge" id="prof-username-badge" style="background:var(--crimson-light);color:var(--crimson)">@khach</span>
+                <span class="badge" id="prof-status-badge" style="background:var(--mint-light);color:var(--pine)">● Sẵn sàng học</span>
               </div>
               <div class="profile-meta-text" id="prof-meta">Tham gia: Hôm nay • Chuỗi học: 0 ngày</div>
             </div>
             <div class="profile-hero-actions">
-              <button class="action-btn" id="btn-open-backup" onclick="openBackupModal()" style="background:var(--surface2);border:1px solid var(--border)">
-                📤 Sao lưu &amp; Đồng bộ
-              </button>
-              <button class="action-btn primary" id="btn-prof-auth-action" onclick="openAuthModal()">
-                🔑 Đăng nhập / Đăng ký
-              </button>
+              <button class="btn-mint-pill" id="btn-open-backup" onclick="openBackupModal()">📤 Sao lưu &amp; Đồng bộ</button>
+              <button class="btn-crimson-pill" id="btn-prof-auth-action" onclick="openAuthModal()">🔑 Đăng nhập / Đăng ký</button>
             </div>
           </div>
         </div>
 
         <div class="dashboard-grid" style="margin-bottom:28px">
-          <div class="stat-card stat-card--total">
-            <div class="stat-icon">🦉</div>
-            <div class="stat-value" id="prof-learned-count">0</div>
-            <div class="stat-label">Từ đã thuộc (toàn khóa)</div>
-          </div>
-          <div class="stat-card stat-card--learned">
-            <div class="stat-icon">🐸</div>
-            <div class="stat-value" id="prof-progress-pct">0%</div>
-            <div class="stat-label">Tiến độ HSK tổng</div>
-          </div>
-          <div class="stat-card stat-card--due">
-            <div class="stat-icon">🐱</div>
-            <div class="stat-value" id="prof-srs-due">0</div>
-            <div class="stat-label">Từ cần ôn hôm nay (SRS)</div>
-          </div>
-          <div class="stat-card stat-card--streak">
-            <div class="stat-icon">🦊</div>
-            <div class="stat-value" id="prof-streak">0</div>
-            <div class="stat-label">Ngày học liên tiếp</div>
-          </div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--teal">📖</div><div><div class="stat-value" id="prof-learned-count" style="font-size:26px">0</div><div class="stat-label">Từ đã thuộc</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--mint">🎯</div><div><div class="stat-value" id="prof-progress-pct" style="font-size:26px">0%</div><div class="stat-label">Tiến độ HSK tổng</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--crimson">🔁</div><div><div class="stat-value" id="prof-srs-due" style="font-size:26px">0</div><div class="stat-label">Cần ôn hôm nay</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--gold">🔥</div><div><div class="stat-value" id="prof-streak" style="font-size:26px">0</div><div class="stat-label">Ngày liên tiếp</div></div></div>
         </div>
 
         <div class="card" style="margin-bottom:28px">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:18px;color:var(--text)">🌈 Chi tiết tiến độ 9 cấp độ HSK</h3>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:18px;color:var(--pine)">📊 Chi tiết tiến độ 9 cấp độ HSK</h3>
           <div class="profile-levels-list" id="prof-levels-list"></div>
         </div>
 
         <div class="card" id="card-other-accounts">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-            <h3 style="font-size:16px;font-weight:800;color:var(--text)">🐾 Danh sách học viên trên hệ thống</h3>
-            <button class="action-btn primary" onclick="openAuthModal('register')">➕ Thêm học viên mới</button>
+            <h3 style="font-size:16px;font-weight:800;color:var(--pine)">👥 Danh sách học viên trên hệ thống</h3>
+            <button class="btn-crimson-pill" onclick="openAuthModal('register')" style="padding:9px 18px;font-size:13px">➕ Thêm học viên</button>
           </div>
           <div class="accounts-grid" id="prof-accounts-list"></div>
         </div>
       </section>
 
-      <!-- ══ PAGE: ADMIN (TRANG QUẢN TRỊ VIÊN) ══ -->
+      <!-- ══ PAGE: ADMIN ══ -->
       <section id="page-admin" class="page-section hidden">
         <div class="card admin-banner-card" style="margin-bottom:24px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
             <div style="display:flex;align-items:center;gap:16px">
-              <div class="admin-badge-icon">🐰</div>
+              <div class="seal-stamp" style="width:52px;height:52px;font-size:26px">师</div>
               <div>
-                <h2 style="font-size:22px;font-weight:800;color:var(--text);margin:0 0 4px">Trung Tâm Quản Trị Lớp Học</h2>
+                <h2 style="font-size:22px;font-weight:800;color:var(--pine);margin:0 0 4px">Trung Tâm Quản Trị Lớp Học</h2>
                 <p style="margin:0;color:var(--text-muted);font-size:13px">Quản lý học viên, theo dõi tiến độ HSK, giao bài tập và phát thông báo</p>
               </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="action-btn success" onclick="openCreateStudentModal()">➕ Thêm học viên</button>
-              <button class="action-btn" onclick="openClassExportModal()" style="background:var(--surface);border:1px solid var(--border)">📤 Xuất Gói Lớp Học (Zalo)</button>
-              <button class="action-btn primary" onclick="openCreateAssignmentModal()">➕ Giao bài tập mới</button>
-              <button class="action-btn secondary" onclick="openCreateAnnouncementModal()">📢 Đăng thông báo</button>
+              <button class="btn-mint-pill" onclick="openCreateStudentModal()">➕ Thêm học viên</button>
+              <button class="btn-mint-pill" onclick="openClassExportModal()">📤 Xuất Gói Zalo</button>
+              <button class="btn-crimson-pill" onclick="openCreateAssignmentModal()">➕ Giao bài tập</button>
+              <button class="btn-crimson-pill" onclick="openCreateAnnouncementModal()">📢 Đăng thông báo</button>
             </div>
           </div>
         </div>
 
         <div class="dashboard-grid" style="margin-bottom:24px">
-          <div class="stat-card stat-card--total">
-            <div class="stat-icon">🐾</div>
-            <div class="stat-value" id="admin-total-students">0</div>
-            <div class="stat-label">Tổng số học viên</div>
-          </div>
-          <div class="stat-card stat-card--due">
-            <div class="stat-icon">📝</div>
-            <div class="stat-value" id="admin-total-assignments">0</div>
-            <div class="stat-label">Bài tập đang giao</div>
-          </div>
-          <div class="stat-card stat-card--streak">
-            <div class="stat-icon">🐰</div>
-            <div class="stat-value" id="admin-total-announcements">0</div>
-            <div class="stat-label">Thông báo đang phát</div>
-          </div>
-          <div class="stat-card stat-card--learned">
-            <div class="stat-icon">🏆</div>
-            <div class="stat-value" id="admin-avg-words">0</div>
-            <div class="stat-label">Từ thuộc trung bình / bạn</div>
-          </div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--teal">👥</div><div><div class="stat-value" id="admin-total-students" style="font-size:26px">0</div><div class="stat-label">Tổng số học viên</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--crimson">📋</div><div><div class="stat-value" id="admin-total-assignments" style="font-size:26px">0</div><div class="stat-label">Bài tập đang giao</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--gold">📢</div><div><div class="stat-value" id="admin-total-announcements" style="font-size:26px">0</div><div class="stat-label">Thông báo đang phát</div></div></div>
+          <div class="stat-card"><div class="stat-icon-badge stat-icon--mint">🏆</div><div><div class="stat-value" id="admin-avg-words" style="font-size:26px">0</div><div class="stat-label">Từ thuộc TB / bạn</div></div></div>
         </div>
 
         <div class="dict-filters stroke-subtabs">
-          <button class="filter-chip active" id="tab-btn-admin-students" onclick="switchAdminTab('students')">🐾 Quản lý học viên &amp; Tiến độ</button>
-          <button class="filter-chip" id="tab-btn-admin-assignments" onclick="switchAdminTab('assignments')">📝 Quản lý bài tập đã giao</button>
-          <button class="filter-chip" id="tab-btn-admin-announcements" onclick="switchAdminTab('announcements')">🐰 Quản lý thông báo lớp</button>
+          <button class="filter-chip active" id="tab-btn-admin-students" onclick="switchAdminTab('students')">👥 Quản lý học viên</button>
+          <button class="filter-chip" id="tab-btn-admin-assignments" onclick="switchAdminTab('assignments')">📝 Bài tập đã giao</button>
+          <button class="filter-chip" id="tab-btn-admin-announcements" onclick="switchAdminTab('announcements')">📢 Thông báo lớp</button>
         </div>
 
         <div id="admin-tab-students">
@@ -740,22 +595,13 @@
               <input type="text" class="dict-search" id="admin-search-student" placeholder="Tìm theo tên học viên hoặc username..." style="max-width:320px;padding:12px 14px" oninput="renderAdminStudents()" />
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
                 <span style="font-size:13px;color:var(--text-muted);font-weight:700" id="admin-student-count">0 học viên</span>
-                <button class="action-btn primary" onclick="openCreateStudentModal()">➕ Thêm học viên mới</button>
+                <button class="btn-crimson-pill" onclick="openCreateStudentModal()" style="padding:9px 16px;font-size:13px">➕ Thêm học viên</button>
               </div>
             </div>
             <div style="overflow-x:auto">
               <table class="admin-table" id="admin-students-table">
                 <thead>
-                  <tr>
-                    <th>Học viên</th>
-                    <th>Tài khoản</th>
-                    <th>Ngày tham gia</th>
-                    <th>Từ đã thuộc</th>
-                    <th>Tiến độ HSK</th>
-                    <th>Bài kiểm tra</th>
-                    <th>Chuỗi ngày</th>
-                    <th>Hành động</th>
-                  </tr>
+                  <tr><th>Học viên</th><th>Tài khoản</th><th>Ngày tham gia</th><th>Từ đã thuộc</th><th>Tiến độ HSK</th><th>Bài kiểm tra</th><th>Chuỗi ngày</th><th>Hành động</th></tr>
                 </thead>
                 <tbody id="admin-students-tbody"></tbody>
               </table>
@@ -765,29 +611,45 @@
 
         <div id="admin-tab-assignments" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
-            <h3 style="font-size:18px;font-weight:800;color:var(--text);margin:0">Danh Sách Bài Tập Đã Giao</h3>
-            <button class="action-btn primary" onclick="openCreateAssignmentModal()">➕ Giao Bài Mới</button>
+            <h3 style="font-size:18px;font-weight:800;color:var(--pine);margin:0">Danh Sách Bài Tập Đã Giao</h3>
+            <button class="btn-crimson-pill" onclick="openCreateAssignmentModal()">➕ Giao Bài Mới</button>
           </div>
           <div class="admin-assignments-grid" id="admin-assignments-list"></div>
         </div>
 
         <div id="admin-tab-announcements" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
-            <h3 style="font-size:18px;font-weight:800;color:var(--text);margin:0">Danh Sách Thông Báo Đã Đăng</h3>
-            <button class="action-btn success" onclick="openCreateAnnouncementModal()">📢 Đăng Thông Báo Mới</button>
+            <h3 style="font-size:18px;font-weight:800;color:var(--pine);margin:0">Danh Sách Thông Báo Đã Đăng</h3>
+            <button class="btn-crimson-pill" onclick="openCreateAnnouncementModal()">📢 Đăng Thông Báo Mới</button>
           </div>
           <div class="admin-announcements-list" id="admin-announcements-list"></div>
         </div>
       </section>
 
     </main><!-- /content -->
+
+    <!-- Deep Teal Footer (Du Hoa Ký style) -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-cn">方草汉语</span>
+          <span>Phương Thảo HSK · Lớp tiếng Trung HSK 3.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="javascript:void(0)" onclick="setPage('flashcard')">Vào học</a>
+          <a href="javascript:void(0)" onclick="setPage('dictionary')">Từ điển</a>
+          <a href="javascript:void(0)" onclick="openNotifModal()">Bảng tin</a>
+          <a href="javascript:void(0)" onclick="openAuthModal('login','teacher')">Dành cho giáo viên</a>
+        </div>
+      </div>
+    </footer>
   </div><!-- /main -->
 </div><!-- /app -->
 
 <!-- Level Select Modal -->
 <div class="modal-overlay" id="level-modal">
   <div class="modal-box">
-    <div class="modal-title">🎀 Chọn cấp độ HSK</div>
+    <div class="modal-title">Chọn cấp độ HSK</div>
     <div class="modal-level-grid">
       <button class="modal-lv-btn all-btn" data-level="all">Tất cả cấp độ</button>
       <button class="modal-lv-btn" data-level="1">HSK 1</button>
@@ -804,22 +666,18 @@
   </div>
 </div>
 
-<!-- Auth Modal (Đăng nhập / Đăng ký) -->
+<!-- Auth Modal -->
 <div class="modal-overlay" id="auth-modal">
   <div class="modal-box auth-modal-box">
     <div class="auth-header">
-      <div class="auth-logo" id="auth-modal-logo">🐼</div>
+      <div class="auth-logo" id="auth-modal-logo">汉</div>
       <h3 class="auth-title" id="auth-modal-title">Tài Khoản Học Viên</h3>
       <p class="auth-subtitle" id="auth-modal-subtitle">Lưu trữ và theo dõi tiến độ học tiếng Trung riêng biệt</p>
     </div>
 
     <div style="display:flex;gap:10px;margin-bottom:18px" id="auth-role-buttons">
-      <button type="button" class="action-btn" id="role-btn-student" onclick="selectAuthRole('student')" style="flex:1;padding:10px 8px;border:2px solid var(--brand);border-radius:14px;background:var(--brand-light);color:var(--brand);font-weight:800;font-size:13px">
-        🐼 Học Viên
-      </button>
-      <button type="button" class="action-btn" id="role-btn-teacher" onclick="selectAuthRole('teacher')" style="flex:1;padding:10px 8px;border:2px solid var(--border);border-radius:14px;background:#FFFFFF;color:var(--text-secondary);font-weight:700;font-size:13px">
-        🐰 Giáo Viên
-      </button>
+      <button type="button" class="action-btn" id="role-btn-student" onclick="selectAuthRole('student')" style="flex:1;padding:10px 8px;border:2px solid var(--crimson);border-radius:99px;background:var(--crimson-light);color:var(--crimson);font-weight:800;font-size:13px">🎓 Học Viên</button>
+      <button type="button" class="action-btn" id="role-btn-teacher" onclick="selectAuthRole('teacher')" style="flex:1;padding:10px 8px;border:2px solid var(--border);border-radius:99px;background:#FFFFFF;color:var(--text-secondary);font-weight:700;font-size:13px">👩‍🏫 Giáo Viên</button>
     </div>
 
     <div id="teacher-login-hint" class="hidden" style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;padding:10px 14px;font-size:12px;color:#92400E;margin-bottom:14px;display:flex;align-items:center;gap:8px">
@@ -835,15 +693,15 @@
     <form id="form-login" onsubmit="handleLoginSubmit(event)">
       <div class="form-group">
         <label class="form-label">Tên đăng nhập / Email</label>
-        <input type="text" class="form-input" id="login-username" placeholder="Ví dụ: phuongthao" required autocomplete="username" />
+        <input type="text" class="form-input" id="login-username" placeholder="Ví dụ: ha_nguyen" required autocomplete="username" />
       </div>
       <div class="form-group">
         <label class="form-label">Mật khẩu</label>
         <input type="password" class="form-input" id="login-password" placeholder="Nhập mật khẩu của bạn" required autocomplete="current-password" />
       </div>
-      <button type="submit" class="action-btn primary" style="width:100%;margin-top:8px">🚀 Đăng Nhập</button>
+      <button type="submit" class="btn-crimson-pill" style="width:100%;margin-top:8px">🚀 Đăng Nhập</button>
       <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
-        Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color:var(--brand);font-weight:700">Đăng ký ngay</a>
+        Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color:var(--crimson);font-weight:700">Đăng ký ngay</a>
       </div>
     </form>
 
@@ -873,13 +731,13 @@
           <button type="button" class="avatar-opt" data-avatar="🐥">🐥</button>
         </div>
       </div>
-      <button type="submit" class="action-btn primary" style="width:100%;margin-top:8px">🎉 Tạo Tài Khoản &amp; Bắt Đầu Học</button>
+      <button type="submit" class="btn-crimson-pill" style="width:100%;margin-top:8px">🎉 Tạo Tài Khoản &amp; Bắt Đầu Học</button>
       <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
-        Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuthTab('login')" style="color:var(--brand);font-weight:700">Đăng nhập</a>
+        Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuthTab('login')" style="color:var(--crimson);font-weight:700">Đăng nhập</a>
       </div>
     </form>
 
-    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeAuthModal()">Đóng</button>
+    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeAuthModal()">Đóng</button>
   </div>
 </div>
 
@@ -891,39 +749,29 @@
       <h3 class="auth-title">Sao Lưu &amp; Đồng Bộ Tiến Độ</h3>
       <p class="auth-subtitle">Chuyển dữ liệu học giữa máy tính và điện thoại dễ dàng</p>
     </div>
-
     <div class="auth-tabs" style="margin-bottom:16px">
       <button class="auth-tab-btn active" id="tab-backup-export" onclick="switchBackupTab('export')">📤 Xuất dữ liệu</button>
       <button class="auth-tab-btn" id="tab-backup-import" onclick="switchBackupTab('import')">📥 Nhập dữ liệu</button>
     </div>
-
     <div id="panel-backup-export">
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
-        Sao chép đoạn mã bên dưới hoặc tải file để gửi qua Zalo / Messenger sang điện thoại:
-      </p>
-      <textarea id="export-code-box" readonly style="width:100%;height:120px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--surface2);resize:none;margin-bottom:12px"></textarea>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Sao chép đoạn mã bên dưới hoặc tải file để gửi qua Zalo / Messenger:</p>
+      <textarea id="export-code-box" readonly style="width:100%;height:120px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);resize:none;margin-bottom:12px"></textarea>
       <div style="display:flex;gap:10px">
-        <button class="action-btn primary" onclick="copyBackupCode()" style="flex:1">📋 Sao chép mã</button>
-        <button class="action-btn" onclick="downloadBackupFile()" style="flex:1;background:var(--surface2);border:1px solid var(--border)">💾 Tải file JSON</button>
+        <button class="btn-crimson-pill" onclick="copyBackupCode()" style="flex:1">📋 Sao chép mã</button>
+        <button class="btn-mint-pill" onclick="downloadBackupFile()" style="flex:1">💾 Tải file JSON</button>
       </div>
     </div>
-
     <div id="panel-backup-import" class="hidden">
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
-        Dán mã tiến độ bạn đã sao chép từ thiết bị kia vào đây, hoặc chọn file JSON:
-      </p>
-      <textarea id="import-code-box" placeholder="Dán mã sao lưu vào đây..." style="width:100%;height:100px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:var(--radius-xs);background:#fff;resize:none;margin-bottom:12px"></textarea>
-      <div style="margin-bottom:14px">
-        <input type="file" id="import-file-input" accept=".json" style="font-size:12px" onchange="handleBackupFileUpload(event)" />
-      </div>
-      <button class="action-btn primary" onclick="applyBackupImport()" style="width:100%">📥 Khôi Phục Tiến Độ Ngay</button>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Dán mã tiến độ bạn đã sao chép vào đây, hoặc chọn file JSON:</p>
+      <textarea id="import-code-box" placeholder="Dán mã sao lưu vào đây..." style="width:100%;height:100px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:12px;background:#fff;resize:none;margin-bottom:12px"></textarea>
+      <div style="margin-bottom:14px"><input type="file" id="import-file-input" accept=".json" style="font-size:12px" onchange="handleBackupFileUpload(event)" /></div>
+      <button class="btn-crimson-pill" onclick="applyBackupImport()" style="width:100%">📥 Khôi Phục Tiến Độ Ngay</button>
     </div>
-
-    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeBackupModal()">Đóng</button>
+    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeBackupModal()">Đóng</button>
   </div>
 </div>
 
-<!-- Notification Center Modal (Có Thỏ Bông & Mèo Nhỏ đưa thư) -->
+<!-- Notification Center Modal -->
 <div class="modal-overlay" id="notif-modal">
   <div class="modal-box" style="width:540px;max-width:92vw">
     <div class="notif-modal-hero">
@@ -934,11 +782,11 @@
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <span style="font-size:12px;color:var(--brand);font-weight:700" id="notif-unread-text">0 thông báo chưa đọc</span>
-      <button class="action-btn" onclick="markAllNotifsRead()" style="background:var(--surface2);font-size:12px;padding:6px 12px;border:1px solid var(--border);min-height:34px">✓ Đánh dấu đã đọc tất cả</button>
+      <span style="font-size:12px;color:var(--crimson);font-weight:700" id="notif-unread-text">0 thông báo chưa đọc</span>
+      <button class="tts-btn" onclick="markAllNotifsRead()">✓ Đánh dấu đã đọc tất cả</button>
     </div>
     <div class="notif-list-container" id="notif-list-container" style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
-    <button type="button" class="modal-close" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeNotifModal()">Đóng</button>
+    <button type="button" class="modal-close" style="background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeNotifModal()">Đóng</button>
   </div>
 </div>
 
@@ -951,20 +799,11 @@
       <p class="auth-subtitle">Cấp tài khoản trực tiếp cho học viên tham gia lớp học</p>
     </div>
     <form id="form-create-student" onsubmit="handleCreateStudentSubmit(event)">
+      <div class="form-group"><label class="form-label">Họ và tên học viên</label><input type="text" class="form-input" id="adm-new-name" placeholder="Ví dụ: Nguyễn Thu Hà" required /></div>
+      <div class="form-group"><label class="form-label">Tên đăng nhập (viết liền không dấu)</label><input type="text" class="form-input" id="adm-new-username" placeholder="Ví dụ: ha_nguyen" required /></div>
+      <div class="form-group"><label class="form-label">Mật khẩu khởi tạo</label><input type="password" class="form-input" id="adm-new-password" placeholder="Tối thiểu 4 ký tự" value="123456" required minlength="4" /></div>
       <div class="form-group">
-        <label class="form-label">Họ và tên học viên</label>
-        <input type="text" class="form-input" id="adm-new-name" placeholder="Ví dụ: Nguyễn Thu Hà" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Tên đăng nhập (viết liền không dấu)</label>
-        <input type="text" class="form-input" id="adm-new-username" placeholder="Ví dụ: ha_nguyen" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Mật khẩu khởi tạo</label>
-        <input type="password" class="form-input" id="adm-new-password" placeholder="Tối thiểu 4 ký tự" value="123456" required minlength="4" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Thú cưng đại diện (Avatar)</label>
+        <label class="form-label">Thú cưng đại diện</label>
         <div class="avatar-picker-grid" id="adm-avatar-picker-grid">
           <button type="button" class="avatar-opt active" data-avatar="🐼">🐼</button>
           <button type="button" class="avatar-opt" data-avatar="🐯">🐯</button>
@@ -977,11 +816,10 @@
         </div>
       </div>
       <div style="display:flex;gap:10px;margin-top:20px">
-        <button type="button" class="action-btn" onclick="closeCreateStudentModal()" style="flex:1;background:var(--surface2)">Hủy</button>
-        <button type="submit" class="action-btn primary" style="flex:2">➕ Tạo Tài Khoản</button>
+        <button type="button" class="btn-mint-pill" onclick="closeCreateStudentModal()" style="flex:1">Hủy</button>
+        <button type="submit" class="btn-crimson-pill" style="flex:2">➕ Tạo Tài Khoản</button>
       </div>
     </form>
-    <button type="button" class="modal-close" style="margin-top:12px" onclick="closeCreateStudentModal()">✕</button>
   </div>
 </div>
 
@@ -989,15 +827,12 @@
 <div class="modal-overlay" id="create-assignment-modal">
   <div class="modal-box" style="width:480px;max-width:92vw">
     <div class="auth-header">
-      <div class="auth-logo">🦊</div>
+      <div class="auth-logo">📝</div>
       <h3 class="auth-title">Giao Bài Tập Cho Học Viên</h3>
       <p class="auth-subtitle">Tạo mục tiêu học tập có hạn chót và chỉ tiêu rõ ràng</p>
     </div>
     <form id="form-create-assignment" onsubmit="handleCreateAssignmentSubmit(event)">
-      <div class="form-group">
-        <label class="form-label">Tên bài tập / Nhiệm vụ</label>
-        <input type="text" class="form-input" id="asgn-title" placeholder="VD: Thuộc 20 từ HSK 1 bài chào hỏi" required />
-      </div>
+      <div class="form-group"><label class="form-label">Tên bài tập / Nhiệm vụ</label><input type="text" class="form-input" id="asgn-title" placeholder="VD: Thuộc 20 từ HSK 1 bài chào hỏi" required /></div>
       <div style="grid-template-columns:1fr 1fr;display:grid;gap:12px">
         <div class="form-group">
           <label class="form-label">Loại bài tập</label>
@@ -1012,35 +847,20 @@
           <label class="form-label">Áp dụng cho HSK</label>
           <select class="form-input" id="asgn-level">
             <option value="all">Tất cả cấp độ</option>
-            <option value="1">HSK 1</option>
-            <option value="2">HSK 2</option>
-            <option value="3">HSK 3</option>
-            <option value="4">HSK 4</option>
-            <option value="5">HSK 5</option>
-            <option value="6">HSK 6</option>
-            <option value="7">HSK 7</option>
-            <option value="8">HSK 8</option>
-            <option value="9">HSK 9</option>
+            <option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option>
+            <option value="4">HSK 4</option><option value="5">HSK 5</option><option value="6">HSK 6</option>
+            <option value="7">HSK 7</option><option value="8">HSK 8</option><option value="9">HSK 9</option>
           </select>
         </div>
       </div>
       <div style="grid-template-columns:1fr 1fr;display:grid;gap:12px">
-        <div class="form-group">
-          <label class="form-label" id="asgn-target-label">Mục tiêu (Số từ cần thuộc)</label>
-          <input type="number" class="form-input" id="asgn-target" min="1" value="20" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Hạn nộp bài</label>
-          <input type="date" class="form-input" id="asgn-deadline" required />
-        </div>
+        <div class="form-group"><label class="form-label" id="asgn-target-label">Mục tiêu (Số từ cần thuộc)</label><input type="number" class="form-input" id="asgn-target" min="1" value="20" required /></div>
+        <div class="form-group"><label class="form-label">Hạn nộp bài</label><input type="date" class="form-input" id="asgn-deadline" required /></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Hướng dẫn / Lời nhắn của cô</label>
-        <textarea class="form-input" id="asgn-desc" rows="3" placeholder="Các em xem kỹ flashcard và làm bài quiz trước 22h tối nhé!" style="resize:vertical"></textarea>
-      </div>
-      <button type="submit" class="action-btn primary" style="width:100%;margin-top:6px">🚀 Phát Hành Bài Tập Cho Lớp</button>
+      <div class="form-group"><label class="form-label">Hướng dẫn / Lời nhắn của cô</label><textarea class="form-input" id="asgn-desc" rows="3" placeholder="Các em xem kỹ flashcard và làm bài quiz trước 22h tối nhé!" style="resize:vertical"></textarea></div>
+      <button type="submit" class="btn-crimson-pill" style="width:100%;margin-top:6px">🚀 Phát Hành Bài Tập Cho Lớp</button>
     </form>
-    <button type="button" class="modal-close" style="margin-top:12px;background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeCreateAssignmentModal()">Hủy bỏ</button>
+    <button type="button" class="modal-close" style="margin-top:12px;background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeCreateAssignmentModal()">Hủy bỏ</button>
   </div>
 </div>
 
@@ -1053,10 +873,7 @@
       <p class="auth-subtitle">Thỏ Bông sẽ gửi lời nhắn của cô đến toàn bộ học viên</p>
     </div>
     <form id="form-create-announcement" onsubmit="handleCreateAnnouncementSubmit(event)">
-      <div class="form-group">
-        <label class="form-label">Tiêu đề thông báo</label>
-        <input type="text" class="form-input" id="ann-title" placeholder="VD: Lịch kiểm tra HSK 1 cuối tuần này" required />
-      </div>
+      <div class="form-group"><label class="form-label">Tiêu đề thông báo</label><input type="text" class="form-input" id="ann-title" placeholder="VD: Lịch kiểm tra HSK 1 cuối tuần này" required /></div>
       <div class="form-group">
         <label class="form-label">Nhãn / Phân loại</label>
         <select class="form-input" id="ann-tag">
@@ -1067,17 +884,14 @@
           <option value="🎉 Sự kiện">🎉 Hoạt động lớp học</option>
         </select>
       </div>
-      <div class="form-group">
-        <label class="form-label">Nội dung thông báo</label>
-        <textarea class="form-input" id="ann-content" rows="4" placeholder="Nhập chi tiết nội dung cần thông báo cho học viên..." required style="resize:vertical"></textarea>
-      </div>
+      <div class="form-group"><label class="form-label">Nội dung thông báo</label><textarea class="form-input" id="ann-content" rows="4" placeholder="Nhập chi tiết nội dung cần thông báo..." required style="resize:vertical"></textarea></div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
         <input type="checkbox" id="ann-pinned" style="width:18px;height:18px;cursor:pointer" />
-        <label for="ann-pinned" style="font-size:13px;font-weight:700;color:var(--text);cursor:pointer">📌 Ghim thông báo này lên đầu bảng tin</label>
+        <label for="ann-pinned" style="font-size:13px;font-weight:700;color:var(--pine);cursor:pointer">📌 Ghim thông báo này lên đầu bảng tin</label>
       </div>
-      <button type="submit" class="action-btn success" style="width:100%">📢 Đăng Thông Báo Ngay</button>
+      <button type="submit" class="btn-crimson-pill" style="width:100%">📢 Đăng Thông Báo Ngay</button>
     </form>
-    <button type="button" class="modal-close" style="margin-top:12px;background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeCreateAnnouncementModal()">Hủy bỏ</button>
+    <button type="button" class="modal-close" style="margin-top:12px;background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeCreateAnnouncementModal()">Hủy bỏ</button>
   </div>
 </div>
 
@@ -1088,37 +902,20 @@
       <div style="display:flex;align-items:center;gap:14px">
         <div class="profile-avatar-large" id="adm-modal-avatar" style="width:56px;height:56px;font-size:28px">🐼</div>
         <div>
-          <h3 style="font-size:20px;font-weight:800;color:var(--text);margin:0" id="adm-modal-name">Học viên</h3>
+          <h3 style="font-size:20px;font-weight:800;color:var(--pine);margin:0" id="adm-modal-name">Học viên</h3>
           <div style="font-size:12px;color:var(--text-muted)" id="adm-modal-username">@username • Tham gia: 01/01/2025</div>
         </div>
       </div>
       <button class="tts-btn" onclick="closeAdminStudentModal()">✕</button>
     </div>
-
     <div class="dashboard-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
-      <div class="stat-card" style="padding:12px">
-        <div class="stat-icon" style="font-size:20px">🦉</div>
-        <div class="stat-value" id="adm-modal-learned" style="font-size:20px">0</div>
-        <div class="stat-label">Từ đã thuộc</div>
-      </div>
-      <div class="stat-card" style="padding:12px">
-        <div class="stat-icon" style="font-size:20px">🎯</div>
-        <div class="stat-value" id="adm-modal-pct" style="font-size:20px">0%</div>
-        <div class="stat-label">Tiến độ HSK</div>
-      </div>
-      <div class="stat-card" style="padding:12px">
-        <div class="stat-icon" style="font-size:20px">🔥</div>
-        <div class="stat-value" id="adm-modal-streak" style="font-size:20px">0</div>
-        <div class="stat-label">Chuỗi ngày học</div>
-      </div>
+      <div class="stat-card" style="padding:12px"><div class="stat-value" id="adm-modal-learned" style="font-size:20px">0</div><div class="stat-label">Từ đã thuộc</div></div>
+      <div class="stat-card" style="padding:12px"><div class="stat-value" id="adm-modal-pct" style="font-size:20px">0%</div><div class="stat-label">Tiến độ HSK</div></div>
+      <div class="stat-card" style="padding:12px"><div class="stat-value" id="adm-modal-streak" style="font-size:20px">0</div><div class="stat-label">Chuỗi ngày</div></div>
     </div>
-
-    <h4 style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:12px">🌈 Tiến độ 9 cấp HSK của học viên</h4>
+    <h4 style="font-size:14px;font-weight:800;color:var(--pine);margin-bottom:12px">📊 Tiến độ 9 cấp HSK của học viên</h4>
     <div id="adm-modal-levels-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px"></div>
-
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button type="button" class="action-btn" style="background:var(--surface2);border:1px solid var(--border)" onclick="closeAdminStudentModal()">Đóng</button>
-    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn-mint-pill" onclick="closeAdminStudentModal()">Đóng</button></div>
   </div>
 </div>
 
@@ -1130,42 +927,29 @@
       <h3 class="auth-title">Đồng Bộ Bài Tập &amp; Thông Báo Lớp</h3>
       <p class="auth-subtitle">Truyền tải bài tập và thông báo qua nhóm Zalo / Facebook lớp</p>
     </div>
-
     <div class="auth-tabs" style="margin-bottom:16px">
       <button class="auth-tab-btn active" id="tab-class-export" onclick="switchClassSyncTab('export')">📤 Giáo viên xuất gói</button>
       <button class="auth-tab-btn" id="tab-class-import" onclick="switchClassSyncTab('import')">📥 Học viên nhận bài</button>
     </div>
-
     <div id="panel-class-export">
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
-        Sao chép mã gói bài tập bên dưới để gửi vào nhóm Zalo lớp, hoặc tải file gửi học sinh:
-      </p>
-      <textarea id="class-export-box" readonly style="width:100%;height:130px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--surface2);resize:none;margin-bottom:12px"></textarea>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Sao chép mã gói bài tập bên dưới để gửi vào nhóm Zalo lớp:</p>
+      <textarea id="class-export-box" readonly style="width:100%;height:130px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);resize:none;margin-bottom:12px"></textarea>
       <div style="display:flex;gap:10px">
-        <button class="action-btn primary" onclick="copyClassExportCode()" style="flex:1">📋 Sao chép mã lớp</button>
-        <button class="action-btn" onclick="downloadClassExportFile()" style="flex:1;background:var(--surface2);border:1px solid var(--border)">💾 Tải file gói lớp</button>
+        <button class="btn-crimson-pill" onclick="copyClassExportCode()" style="flex:1">📋 Sao chép mã</button>
+        <button class="btn-mint-pill" onclick="downloadClassExportFile()" style="flex:1">💾 Tải file</button>
       </div>
     </div>
-
     <div id="panel-class-import" class="hidden">
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
-        Dán mã bài tập cô giáo gửi vào khung bên dưới để nạp bài tập &amp; thông báo mới:
-      </p>
-      <textarea id="class-import-box" placeholder="Dán mã bài tập từ cô giáo vào đây..." style="width:100%;height:110px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:var(--radius-xs);background:#fff;resize:none;margin-bottom:12px"></textarea>
-      <div style="margin-bottom:14px">
-        <input type="file" id="class-import-file" accept=".json" style="font-size:12px" onchange="handleClassFileUpload(event)" />
-      </div>
-      <button class="action-btn primary" onclick="applyClassImport()" style="width:100%">📥 Nhận Bài Tập &amp; Thông Báo Ngay</button>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Dán mã bài tập cô giáo gửi vào đây:</p>
+      <textarea id="class-import-box" placeholder="Dán mã bài tập từ cô giáo vào đây..." style="width:100%;height:110px;padding:12px;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:12px;background:#fff;resize:none;margin-bottom:12px"></textarea>
+      <div style="margin-bottom:14px"><input type="file" id="class-import-file" accept=".json" style="font-size:12px" onchange="handleClassFileUpload(event)" /></div>
+      <button class="btn-crimson-pill" onclick="applyClassImport()" style="width:100%">📥 Nhận Bài Tập Ngay</button>
     </div>
-
-    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none" onclick="closeClassSyncModal()">Đóng</button>
+    <button type="button" class="modal-close" style="margin-top:16px;background:var(--surface2);color:var(--pine);border:1px solid var(--border);box-shadow:none" onclick="closeClassSyncModal()">Đóng</button>
   </div>
 </div>
 
-<!-- Toast -->
-<div id="toast"></div>
-
-<!-- Study Companion Picker Modal (Chọn bạn động vật đồng hành) -->
+<!-- Study Companion Picker Modal -->
 <div class="modal-overlay" id="companion-modal">
   <div class="modal-box companion-modal-box">
     <div class="auth-header" style="margin-bottom:16px">
@@ -1173,14 +957,14 @@
       <h3 class="auth-title">Chọn Bạn Động Vật Đồng Hành</h3>
       <p class="auth-subtitle">Chọn một người bạn dễ thương cùng học tiếng Trung với bạn mỗi ngày nhé!</p>
     </div>
-    <div class="companion-grid" id="companion-grid">
-      <!-- Rendered by CompanionManager in app.js -->
-    </div>
+    <div class="companion-grid" id="companion-grid"></div>
     <button type="button" class="modal-close" style="margin-top:18px" onclick="closeCompanionModal()">Xác nhận &amp; Bắt đầu học</button>
   </div>
 </div>
 
-<!-- Hanzi Writer Library -->
+<!-- Toast -->
+<div id="toast"></div>
+
 <script src="lib/hanzi-writer.min.js"></script>
 <script>
   if (!window.HanziWriter) {
@@ -1188,10 +972,9 @@
   }
 </script>
 
-<!-- Scripts -->
-<script src="data/hsk_data.js?v=8.0"></script>
-<script src="data/radicals_data.js?v=8.0"></script>
-<script src="data/strokes_cache.js?v=8.0"></script>
-<script src="app.js?v=8.0"></script>
+<script src="data/hsk_data.js?v=9.0"></script>
+<script src="data/radicals_data.js?v=9.0"></script>
+<script src="data/strokes_cache.js?v=9.0"></script>
+<script src="app.js?v=9.0"></script>
 </body>
 </html>
