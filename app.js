@@ -2963,15 +2963,15 @@ document.addEventListener('DOMContentLoaded', () => {
    INTERACTIVE RAILWAY JOURNEY MAP (Du Hoa Ký)
    ═══════════════════════════════════════════ */
 const JOURNEY_STATIONS = [
-  { lv: 1, city: 'Đông Hưng', cn: '东兴', x: 16.1, y: 79.7, desc: 'Cửa khẩu khởi hành — Làm quen phát âm, chào hỏi và 150+ từ vựng nền tảng.' },
-  { lv: 2, city: 'Nam Ninh', cn: '南宁', x: 25.5, y: 70.2, desc: 'Thành phố Xanh — Giao tiếp sinh hoạt hằng ngày, mua sắm và hỏi đường.' },
-  { lv: 3, city: 'Quế Lâm', cn: '桂林', x: 33.9, y: 65.5, desc: 'Non nước hữu tình — Mở rộng ngữ pháp, du lịch, thời tiết và sở thích.' },
-  { lv: 4, city: 'Trùng Khánh', cn: '重庆', x: 37.8, y: 51.2, desc: 'Thành phố sương mù — Thảo luận công việc, học tập và văn hóa Trung Hoa.' },
-  { lv: 5, city: 'Thành Đô', cn: '成都', x: 30.5, y: 42.8, desc: 'Quê hương gấu trúc — Đọc hiểu đoạn văn dài và diễn đạt quan điểm tự nhiên.' },
-  { lv: 6, city: 'Tây An', cn: '西安', x: 45.5, y: 34.5, desc: 'Cố đô Trường An — Thành ngữ, văn phong trang trọng và tin tức.' },
-  { lv: 7, city: 'Hàng Châu', cn: '杭州', x: 65.0, y: 52.3, desc: 'Thiên đường Tây Hồ — Từ vựng học thuật và giao tiếp chuyên sâu.' },
-  { lv: 8, city: 'Thượng Hải', cn: '上海', x: 76.6, y: 48.8, desc: 'Đô thị hiện đại — Kinh tế, công nghệ và phản xạ tiếng Trung cao cấp.' },
-  { lv: 9, city: 'Bắc Kinh', cn: '北京', x: 68.3, y: 22.6, desc: 'Đích đến Tử Cấm Thành — Làm chủ toàn bộ hệ thống HSK 3.0 đỉnh cao!' }
+  { lv: 1, city: 'Đông Hưng', cn: '东兴', x: 17.7, y: 74.3, desc: 'Chặng bay khởi hành — Làm quen phát âm, chào hỏi và 150+ từ vựng nền tảng.' },
+  { lv: 2, city: 'Nam Ninh', cn: '南宁', x: 26.8, y: 67.8, desc: 'Thành phố Xanh — Giao tiếp sinh hoạt hằng ngày, mua sắm và hỏi đường.' },
+  { lv: 3, city: 'Quế Lâm', cn: '桂林', x: 36.2, y: 60.8, desc: 'Non nước hữu tình — Mở rộng ngữ pháp, du lịch, thời tiết và sở thích.' },
+  { lv: 4, city: 'Trùng Khánh', cn: '重庆', x: 41.1, y: 48.9, desc: 'Thành phố sương mù — Thảo luận công việc, học tập và văn hóa Trung Hoa.' },
+  { lv: 5, city: 'Thành Đô', cn: '成都', x: 33.5, y: 41.3, desc: 'Quê hương gấu trúc — Đọc hiểu đoạn văn dài và diễn đạt quan điểm tự nhiên.' },
+  { lv: 6, city: 'Tây An', cn: '西安', x: 48.1, y: 33.7, desc: 'Cố đô Trường An — Thành ngữ, văn phong trang trọng và tin tức.' },
+  { lv: 7, city: 'Hàng Châu', cn: '杭州', x: 67.2, y: 50.4, desc: 'Thiên đường Tây Hồ — Từ vựng học thuật và giao tiếp chuyên sâu.' },
+  { lv: 8, city: 'Thượng Hải', cn: '上海', x: 77.6, y: 47.8, desc: 'Đô thị hiện đại — Kinh tế, công nghệ và phản xạ tiếng Trung cao cấp.' },
+  { lv: 9, city: 'Bắc Kinh', cn: '北京', x: 68.9, y: 22.1, desc: 'Đích đến Thủ đô — Làm chủ toàn bộ hệ thống HSK 3.0 đỉnh cao!' }
 ];
 
 const JourneyMap = {
@@ -3024,7 +3024,7 @@ const JourneyMap = {
       <div class="station-detail-left">
         <div class="station-badge-big">${st.cn}</div>
         <div>
-          <div style="font-size:12px;font-weight:800;color:var(--crimson);text-transform:uppercase">Ga số ${st.lv} • HSK ${st.lv} (${done}/${words.length} từ — ${pct}%)</div>
+          <div style="font-size:12px;font-weight:800;color:var(--crimson);text-transform:uppercase">Chặng bay ${st.lv} • HSK ${st.lv} (${done}/${words.length} từ — ${pct}%)</div>
           <div style="font-size:18px;font-weight:800;color:var(--pine)">${st.city} (${st.cn})</div>
           <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">${st.desc}</div>
           <div class="station-preview-words">
@@ -3039,8 +3039,8 @@ const JourneyMap = {
         </div>
       </div>
       <div class="station-detail-actions">
-        <button type="button" class="btn-crimson-pill" onclick="JourneyMap.enterFlashcard(${st.lv})">🚆 Vào ga học Flashcard</button>
-        <button type="button" class="btn-mint-pill" onclick="JourneyMap.enterQuiz(${st.lv})">🎯 Thi qua trạm</button>
+        <button type="button" class="btn-crimson-pill" onclick="JourneyMap.enterFlashcard(${st.lv})">✈️ Bay vào học Flashcard</button>
+        <button type="button" class="btn-mint-pill" onclick="JourneyMap.enterQuiz(${st.lv})">🎯 Thi qua chặng</button>
       </div>
     `;
   },
