@@ -3005,12 +3005,21 @@ const JourneyMap = {
   selectStation(lv) {
     this.selectedLv = lv;
     this.renderPins();
+    this.renderStrip();
     const st = JOURNEY_STATIONS.find(s => s.lv === lv) || JOURNEY_STATIONS[0];
+
+    const train = document.getElementById('map-train-marker');
+    if (train) {
+      train.style.left = `${st.x}%`;
+      train.style.top = `${st.y}%`;
+    }
+
     const panel = document.getElementById('station-detail-panel');
     if (!panel) return;
     const words = typeof getWords === 'function' ? getWords(lv) : [];
     const done = typeof learnedCount === 'function' ? learnedCount(lv) : 0;
     const pct = words.length ? Math.round((done / words.length) * 100) : 0;
+    const sampleWords = words.slice(0, 4);
 
     panel.innerHTML = `
       <div class="station-detail-left">
@@ -3019,6 +3028,15 @@ const JourneyMap = {
           <div style="font-size:12px;font-weight:800;color:var(--crimson);text-transform:uppercase">Ga số ${st.lv} • HSK ${st.lv} (${done}/${words.length} từ — ${pct}%)</div>
           <div style="font-size:18px;font-weight:800;color:var(--pine)">${st.city} (${st.cn})</div>
           <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">${st.desc}</div>
+          <div class="station-preview-words">
+            ${sampleWords.map(w => `
+              <button type="button" class="station-word-chip" onclick="speak('${w.hanzi.replace(/'/g, "\\'")}')" title="Bấm để nghe phát âm">
+                <span class="station-word-cn">${w.hanzi}</span>
+                <span style="color:var(--crimson);font-weight:700">${w.pinyin || ''}</span>
+                <span style="color:var(--text-muted)">${w.meaning || ''}</span>
+              </button>
+            `).join('')}
+          </div>
         </div>
       </div>
       <div class="station-detail-actions">
@@ -3026,6 +3044,26 @@ const JourneyMap = {
         <button type="button" class="btn-mint-pill" onclick="JourneyMap.enterQuiz(${st.lv})">🎯 Thi qua trạm</button>
       </div>
     `;
+  },
+  renderStrip() {
+    const strip = document.getElementById('map-station-cards');
+    if (!strip) return;
+    strip.innerHTML = JOURNEY_STATIONS.map(st => {
+      const words = typeof getWords === 'function' ? getWords(st.lv) : [];
+      const done = typeof learnedCount === 'function' ? learnedCount(st.lv) : 0;
+      const pct = words.length ? Math.round((done / words.length) * 100) : 0;
+      return `
+        <div class="station-strip-card ${st.lv === this.selectedLv ? 'active' : ''}" onclick="JourneyMap.selectStation(${st.lv})">
+          <div class="station-strip-top">
+            <span>GA ${st.lv} · HSK ${st.lv}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="station-strip-city">${st.city}</div>
+          <div class="station-strip-cn">${st.cn} · ${done}/${words.length} từ</div>
+          <div class="level-progress" style="height:5px"><div class="level-progress-bar" style="width:${pct}%;background:var(--crimson)"></div></div>
+        </div>
+      `;
+    }).join('');
   },
   filter(group, btn) {
     this.filterGroup = group;
