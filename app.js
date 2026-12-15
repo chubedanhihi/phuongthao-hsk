@@ -2955,7 +2955,104 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Init Study Companion (Bạn động vật đồng hành)
   CompanionManager.init();
+
+  // Init Interactive Railway Journey Map
+  JourneyMap.init();
 });
+
+/* ═══════════════════════════════════════════
+   INTERACTIVE RAILWAY JOURNEY MAP (Du Hoa Ký)
+   ═══════════════════════════════════════════ */
+const JOURNEY_STATIONS = [
+  { lv: 1, city: 'Đông Hưng', cn: '东兴', x: 16.1, y: 79.7, desc: 'Cửa khẩu khởi hành — Làm quen phát âm, chào hỏi và 150+ từ vựng nền tảng.' },
+  { lv: 2, city: 'Nam Ninh', cn: '南宁', x: 25.5, y: 70.2, desc: 'Thành phố Xanh — Giao tiếp sinh hoạt hằng ngày, mua sắm và hỏi đường.' },
+  { lv: 3, city: 'Quế Lâm', cn: '桂林', x: 33.9, y: 65.5, desc: 'Non nước hữu tình — Mở rộng ngữ pháp, du lịch, thời tiết và sở thích.' },
+  { lv: 4, city: 'Trùng Khánh', cn: '重庆', x: 37.8, y: 51.2, desc: 'Thành phố sương mù — Thảo luận công việc, học tập và văn hóa Trung Hoa.' },
+  { lv: 5, city: 'Thành Đô', cn: '成都', x: 30.5, y: 42.8, desc: 'Quê hương gấu trúc — Đọc hiểu đoạn văn dài và diễn đạt quan điểm tự nhiên.' },
+  { lv: 6, city: 'Tây An', cn: '西安', x: 45.5, y: 34.5, desc: 'Cố đô Trường An — Thành ngữ, văn phong trang trọng và tin tức.' },
+  { lv: 7, city: 'Hàng Châu', cn: '杭州', x: 65.0, y: 52.3, desc: 'Thiên đường Tây Hồ — Từ vựng học thuật và giao tiếp chuyên sâu.' },
+  { lv: 8, city: 'Thượng Hải', cn: '上海', x: 76.6, y: 48.8, desc: 'Đô thị hiện đại — Kinh tế, công nghệ và phản xạ tiếng Trung cao cấp.' },
+  { lv: 9, city: 'Bắc Kinh', cn: '北京', x: 68.3, y: 22.6, desc: 'Đích đến Tử Cấm Thành — Làm chủ toàn bộ hệ thống HSK 3.0 đỉnh cao!' }
+];
+
+const JourneyMap = {
+  selectedLv: 1,
+  scale: 1,
+  filterGroup: 'all',
+  init() {
+    this.renderPins();
+    this.selectStation(1);
+  },
+  renderPins() {
+    const wrap = document.getElementById('map-station-pins');
+    if (!wrap) return;
+    wrap.innerHTML = JOURNEY_STATIONS.map(st => {
+      let dimmed = false;
+      if (this.filterGroup === '1-3' && st.lv > 3) dimmed = true;
+      if (this.filterGroup === '4-6' && (st.lv < 4 || st.lv > 6)) dimmed = true;
+      if (this.filterGroup === '7-9' && st.lv < 7) dimmed = true;
+      return `
+        <button type="button"
+          class="station-pin ${st.lv === this.selectedLv ? 'active' : ''} ${dimmed ? 'dimmed' : ''}"
+          style="left:${st.x}%;top:${st.y}%"
+          onclick="JourneyMap.selectStation(${st.lv})"
+          title="Ga HSK ${st.lv}: ${st.city} (${st.cn})">
+          <span class="station-dot">${st.lv}</span>
+          <span class="station-label">${st.city} · HSK ${st.lv}</span>
+        </button>`;
+    }).join('');
+  },
+  selectStation(lv) {
+    this.selectedLv = lv;
+    this.renderPins();
+    const st = JOURNEY_STATIONS.find(s => s.lv === lv) || JOURNEY_STATIONS[0];
+    const panel = document.getElementById('station-detail-panel');
+    if (!panel) return;
+    const words = typeof getWords === 'function' ? getWords(lv) : [];
+    const done = typeof learnedCount === 'function' ? learnedCount(lv) : 0;
+    const pct = words.length ? Math.round((done / words.length) * 100) : 0;
+
+    panel.innerHTML = `
+      <div class="station-detail-left">
+        <div class="station-badge-big">${st.cn}</div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--crimson);text-transform:uppercase">Ga số ${st.lv} • HSK ${st.lv} (${done}/${words.length} từ — ${pct}%)</div>
+          <div style="font-size:18px;font-weight:800;color:var(--pine)">${st.city} (${st.cn})</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">${st.desc}</div>
+        </div>
+      </div>
+      <div class="station-detail-actions">
+        <button type="button" class="btn-crimson-pill" onclick="JourneyMap.enterFlashcard(${st.lv})">🚆 Vào ga học Flashcard</button>
+        <button type="button" class="btn-mint-pill" onclick="JourneyMap.enterQuiz(${st.lv})">🎯 Thi qua trạm</button>
+      </div>
+    `;
+  },
+  filter(group, btn) {
+    this.filterGroup = group;
+    document.querySelectorAll('#map-filters .filter-chip').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    this.renderPins();
+  },
+  zoom(delta) {
+    this.scale = Math.min(1.6, Math.max(0.85, this.scale + delta));
+    const canvas = document.getElementById('journey-map-canvas');
+    if (canvas) canvas.style.transform = `scale(${this.scale})`;
+  },
+  resetZoom() {
+    this.scale = 1;
+    const canvas = document.getElementById('journey-map-canvas');
+    if (canvas) canvas.style.transform = 'scale(1)';
+  },
+  enterFlashcard(lv) {
+    State.currentLevel = lv;
+    updateLevelDisplay();
+    setPage('flashcard');
+  },
+  enterQuiz(lv) {
+    State.quizLevel = String(lv);
+    setPage('quiz');
+  }
+};
 
 /* ═══════════════════════════════════════════
    STUDY COMPANION MANAGER (Bạn động vật đồng hành)

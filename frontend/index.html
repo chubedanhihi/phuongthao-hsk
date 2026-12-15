@@ -228,11 +228,107 @@
           <div id="dash-assignments-container" class="assignments-bento"></div>
         </div>
 
+        <!-- ══ INTERACTIVE RAILWAY JOURNEY MAP (Du Hoa Ký Feature) ══ -->
+        <div class="section-header-center" id="journey-section">
+          <div class="eyebrow-mini">铁路之旅 · BẢN ĐỒ HÀNH TRÌNH HSK</div>
+          <h2 class="section-heading">Chuyến tàu xuyên Trung Hoa — 9 Ga HSK</h2>
+          <p class="text-muted" style="font-size:14px;margin-top:4px">Chọn một nhà ga trên bản đồ để xem từ vựng, tiến độ và bắt đầu chặng học</p>
+        </div>
+
+        <div class="card journey-map-card" style="margin-bottom:28px">
+          <div class="map-toolbar">
+            <div class="map-filters" id="map-filters">
+              <button type="button" class="filter-chip active" onclick="JourneyMap.filter('all', this)">Tất cả 9 ga</button>
+              <button type="button" class="filter-chip" onclick="JourneyMap.filter('1-3', this)">Sơ cấp (HSK 1–3)</button>
+              <button type="button" class="filter-chip" onclick="JourneyMap.filter('4-6', this)">Trung cấp (HSK 4–6)</button>
+              <button type="button" class="filter-chip" onclick="JourneyMap.filter('7-9', this)">Cao cấp (HSK 7–9)</button>
+            </div>
+            <div class="map-zoom-controls">
+              <button type="button" class="fc-btn" onclick="JourneyMap.zoom(0.15)" title="Phóng to">+</button>
+              <button type="button" class="fc-btn" onclick="JourneyMap.zoom(-0.15)" title="Thu nhỏ">−</button>
+              <button type="button" class="fc-btn" onclick="JourneyMap.resetZoom()" title="Mặc định">⟳</button>
+            </div>
+          </div>
+
+          <div class="map-viewport">
+            <div class="map-canvas" id="journey-map-canvas">
+              <!-- Seafoam Illustrated Map SVG -->
+              <svg class="map-svg-bg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect width="900" height="420" fill="#d9f0ec"/>
+                <!-- Subtle wave lines -->
+                <path d="M40 360 Q90 345 140 360 T240 360" fill="none" stroke="#9ad5cc" stroke-width="2"/>
+                <path d="M620 350 Q680 335 740 350 T840 350" fill="none" stroke="#9ad5cc" stroke-width="2"/>
+                <!-- Stylized Landmass -->
+                <path d="M70 330 Q60 220 140 160 Q220 90 360 70 Q540 40 700 85 Q820 120 810 230 Q790 320 680 330 Q540 350 400 325 Q260 350 140 375 Q80 375 70 330Z" fill="#f7f1e1" stroke="#c8dccf" stroke-width="3"/>
+                <!-- Vietnam Northern Border Accent -->
+                <path d="M95 320 Q135 290 195 315 Q175 375 110 375Z" fill="#e6f4ea" stroke="#8fd1b0" stroke-width="2"/>
+                <!-- Decorative Clouds -->
+                <ellipse cx="140" cy="80" rx="34" ry="14" fill="#ffffff" opacity="0.85"/>
+                <ellipse cx="770" cy="65" rx="40" ry="15" fill="#ffffff" opacity="0.85"/>
+                <!-- Golden Railway Track Path connecting Stations 1..9 -->
+                <path id="railway-track-path" d="M145,335 L230,295 L305,275 L340,215 L275,180 L410,145 L585,220 L690,205 L615,95" fill="none" stroke="#d97706" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+                <path d="M145,335 L230,295 L305,275 L340,215 L275,180 L410,145 L585,220 L690,205 L615,95" fill="none" stroke="#fef3c7" stroke-width="2" stroke-dasharray="10 7" stroke-linecap="round"/>
+              </svg>
+
+              <!-- 9 Clickable Station Pins -->
+              <div id="map-station-pins"></div>
+            </div>
+          </div>
+
+          <!-- Selected Station Detail Panel -->
+          <div class="station-detail-card" id="station-detail-panel">
+            <!-- Populated by JourneyMap.selectStation() -->
+          </div>
+        </div>
+
         <div class="section-header-center">
           <div class="eyebrow-mini">HSK 1 – 9 ROADMAP</div>
           <h2 class="section-heading">Lộ trình chinh phục 9 cấp độ HSK</h2>
         </div>
         <div class="hsk-levels-grid" id="dash-levels"></div>
+
+        <!-- 3-Step Guide (Ba bước lên tàu) -->
+        <div class="section-header-center">
+          <div class="eyebrow-mini">CÁCH HỌC HIỆU QUẢ</div>
+          <h2 class="section-heading">Ba bước lên tàu mỗi ngày</h2>
+        </div>
+        <div class="steps-grid" style="margin-bottom:28px">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="step-title">Chọn ga &amp; Bạn đồng hành</h3>
+            <p class="step-desc">Chọn cấp độ HSK phù hợp trên bản đồ hành trình và chọn thú cưng đồng hành cổ vũ bạn mỗi ngày.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="step-title">Lật Flashcard &amp; Tập viết</h3>
+            <p class="step-desc">Nghe phát âm chuẩn, ghi nhớ Pinyin – nghĩa Việt và luyện thứ tự nét chữ Hán trực tiếp trên ô chữ điền.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="step-title">Thi qua trạm &amp; Ôn SRS</h3>
+            <p class="step-desc">Làm bài kiểm tra trắc nghiệm và để thuật toán SRS tự động nhắc ôn lại các từ sắp quên.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="section-header-center">
+          <div class="eyebrow-mini">HỎI ĐÁP NHANH</div>
+          <h2 class="section-heading">Câu hỏi thường gặp</h2>
+        </div>
+        <div class="faq-list" style="margin-bottom:24px">
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>1. Học theo bản đồ 9 ga HSK như thế nào?</span><span class="faq-arrow">▾</span></div>
+            <div class="faq-a">Mỗi ga trên bản đồ tương ứng với một cấp độ từ HSK 1 đến HSK 9. Bạn bấm vào ga bất kỳ để xem tiến độ, sau đó bấm "Vào ga học Flashcard" hoặc "Thi qua trạm Quiz".</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>2. Tiến độ học có được lưu lại khi đổi thiết bị không?</span><span class="faq-arrow">▾</span></div>
+            <div class="faq-a">Khi chạy với máy chủ Backend SQLite, dữ liệu tự động lưu vào cơ sở dữ liệu. Ngoài ra bạn có thể dùng nút "Sao lưu &amp; Đồng bộ" trong Hồ sơ để xuất/nhập file JSON giữa điện thoại và máy tính.</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>3. Giáo viên giao bài tập và thông báo ở đâu?</span><span class="faq-arrow">▾</span></div>
+            <div class="faq-a">Giáo viên đăng nhập tài khoản quản trị để giao bài tập và đăng thông báo. Học viên sẽ thấy ngay trên mục "Thỏ Bông báo tin" và nút chuông 🔔 ở góc trên bên phải.</div>
+          </div>
+        </div>
       </section>
 
       <!-- ══ PAGE: FLASHCARD ══ -->

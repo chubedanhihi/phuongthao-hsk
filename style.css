@@ -631,3 +631,95 @@ button { cursor: pointer; font-family: inherit; border: none; }
   .card-hanzi { font-size: 62px; }
   .quiz-hanzi { font-size: 54px; }
 }
+
+/* ═══════════════════════════
+   INTERACTIVE RAILWAY MAP, 3 STEPS & FAQ
+   ═══════════════════════════ */
+.journey-map-card { padding: 22px; }
+.map-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.map-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.map-zoom-controls { display: flex; gap: 6px; }
+
+.map-viewport {
+  width: 100%; overflow: hidden;
+  border-radius: 18px; border: 1.5px solid #bfe0d9;
+  background: #d9f0ec; position: relative;
+}
+.map-canvas {
+  position: relative; width: 100%; aspect-ratio: 900 / 420;
+  transform-origin: center center; transition: transform 0.25s ease;
+}
+.map-svg-bg { width: 100%; height: 100%; display: block; }
+
+.station-pin {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: transparent; cursor: pointer; z-index: 5;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.station-pin:hover { transform: translate(-50%, -56%) scale(1.08); z-index: 10; }
+.station-pin.dimmed { opacity: 0.28; pointer-events: none; }
+.station-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #ffffff; border: 3px solid var(--crimson);
+  color: var(--pine); font-size: 12px; font-weight: 800;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 10px rgba(15, 61, 56, 0.2);
+}
+.station-pin.active .station-dot {
+  background: var(--crimson); color: #ffffff; border-color: #fef3c7;
+  box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.24), 0 6px 14px rgba(192, 57, 43, 0.35);
+}
+.station-label {
+  background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 800; color: var(--pine);
+  white-space: nowrap; box-shadow: var(--shadow-sm);
+}
+.station-pin.active .station-label { background: var(--pine); color: #ffffff; border-color: var(--pine); }
+
+.station-detail-card {
+  margin-top: 16px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 20px; display: flex; align-items: center;
+  justify-content: space-between; gap: 18px; flex-wrap: wrap;
+}
+.station-detail-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+.station-badge-big {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--pine), var(--pine-mid));
+  color: #f5d08a; font-family: var(--font-cn); font-size: 22px; font-weight: 900;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.station-detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step-card {
+  background: #ffffff; border: 1px solid var(--border);
+  border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm);
+}
+.step-num {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #f59e0b; color: #ffffff;
+  font-size: 15px; font-weight: 800;
+  display: grid; place-items: center; margin-bottom: 12px;
+}
+.step-title { font-size: 16px; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
+.step-desc  { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
+.faq-item {
+  background: #ffffff; border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 20px; cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.faq-q { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: var(--pine); gap: 12px; }
+.faq-a { display: none; margin-top: 10px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; border-top: 1px dashed var(--border); padding-top: 10px; }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+@media (max-width: 768px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .station-label { font-size: 9.5px; padding: 1px 6px; }
+  .station-dot { width: 26px; height: 26px; font-size: 10px; }
+}
